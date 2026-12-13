@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De mi reloj a un tablero</title>
 <meta name="description" content="Cómo armé un pipeline de datos de entrenamiento: del reloj Amazfit a Intervals.icu, CSV en GitHub Actions y un tablero web estático.">
-<!-- Vista previa al compartir el enlace (LinkedIn, WhatsApp, X) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="De un smartwatch a un tablero interactivo">
 <meta property="og:description" content="Datos de mi reloj actualizados solos cada día: API, Python, GitHub Actions y tablero web propio.">
@@ -14,13 +13,10 @@
 <meta property="og:image:height" content="627">
 <meta property="og:url" content="https://jpzingoni.com/presentaciones/entrenamiento/">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Misma tipografía que el portfolio: Space Grotesk (títulos) + Inter (texto) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=Barlow+Semi+Condensed:wght@600&family=Montserrat:wght@600&family=Nunito:wght@700&display=swap" rel="stylesheet">
 <style>
-/* Estética del portfolio: un token por rol, interfaz en tinta y color solo en los datos.
-   Página continua: sin tarjetas, sin degradados, sin sombras. */
 :root {
   color-scheme: light;
   --fuente: "Inter", system-ui, sans-serif;
@@ -40,17 +36,17 @@
   --superficie-2: #f0efec;
   --borde: rgba(11, 11, 11, 0.10);
   --texto: #0b0b0b;
-  --texto-sec: var(--texto);   /* los textos van en negro, como los títulos */
+  --texto-sec: var(--texto);
   --texto-muted: #6f6e69;
   --grilla: #e1e0d9;
   --eje: #c3c2b7;
   --tinta: #0b0b0b;
-  --serie-1: #2a78d6;   /* carrera / datos */
-  --serie-2: #eb6834;   /* problemas */
-  --serie-3: #1baf7a;   /* decisiones / bien */
-  --serie-4: #eda100;   /* diseño */
+  --serie-1: #2a78d6;
+  --serie-2: #eb6834;
+  --serie-3: #1baf7a;
+  --serie-4: #eda100;
   --dia-ganado: #2f9e5f;
-  --linea-verde: var(--dia-ganado);   /* todas las líneas de separación y de flujo (3px) */
+  --linea-verde: var(--dia-ganado);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -63,7 +59,6 @@ a { color: inherit; }
 
 .progreso { position: fixed; z-index: 6; left: 0; top: 0; height: 2px; width: 0; background: var(--serie-1); }
 
-/* ── Estructura ── */
 .cap-cab { display: grid; gap: var(--e3); max-width: 720px; margin-bottom: var(--e7); }
 .cap-cab h2 { font: var(--t-pagina); letter-spacing: -0.01em; }
 .cap-cab p { font: var(--t-lectura); color: var(--texto-sec); }
@@ -77,7 +72,6 @@ a { color: inherit; }
 .tablero-grilla { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--e6); align-items: center; }
 .tablero-texto { display: grid; gap: var(--e4); }
 .tablero-texto p { font: var(--t-lectura); color: var(--texto-sec); }
-/* Carrusel: una captura a la vez, del mismo tamaño que la de "Este mes" */
 .carrusel { display: grid; gap: var(--e3); justify-items: center; }
 .carrusel-marco { display: grid; }
 .carrusel-marco > img { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
@@ -96,11 +90,9 @@ a { color: inherit; }
 .capturas img { height: min(62vh, 560px); width: auto; max-width: calc((100% - 32px) / 3); object-fit: contain; border-radius: 14px; border: 1px solid var(--eje); background: #1c1d21; }
 .lectura { font: var(--t-lectura); color: var(--texto-sec); }
 
-/* ── Portada ── */
 .portada h1 { font: var(--t-hero); font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.02em; margin: var(--e3) 0 var(--e5); }
 .portada .bajada { font: var(--t-lectura); font-size: 18px; line-height: 28px; color: var(--texto-sec); max-width: 640px; }
 
-/* ── Capítulo 1: el ritmo promedio engaña ── */
 .sesion { margin-top: var(--e5); }
 .sesion-barra { display: flex; height: 56px; border-radius: var(--radio-chico); overflow: hidden; }
 .sesion-barra div { display: flex; flex-direction: column; justify-content: center; padding: 0 var(--e3);
@@ -120,15 +112,14 @@ a { color: inherit; }
 .comparar .tachado { color: var(--texto-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
 .comparar p { margin-top: var(--e2); color: var(--texto-sec); font: var(--t-lectura); }
 
-/* ── Capítulo 2: arquitectura ── */
 .flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; counter-reset: paso; }
 .paso { position: relative; padding: var(--e4) var(--e4) var(--e4) 0; display: flex; flex-direction: column; }
 .paso img, .paso .paso-icono { order: -1; width: 64px; height: 64px; object-fit: contain; margin-bottom: var(--e4); }
 .paso::before { counter-increment: paso; content: counter(paso, decimal-leading-zero);
   display: block; font: var(--t-etiqueta); letter-spacing: 0.06em; color: var(--texto); margin-bottom: var(--e3); }
 .paso .linea { height: 3px; background: var(--linea-verde); margin-bottom: var(--e4); position: relative; }
-.paso .linea { width: 45%; background: linear-gradient(var(--linea-verde), var(--linea-verde)) no-repeat; background-size: calc(100% - 10px) 100%; }   /* flecha corta; el trazo termina dentro de la punta para que no asome */
-.paso:last-child .linea { visibility: hidden; }   /* el último paso no lleva flecha (se guarda el lugar para alinear) */
+.paso .linea { width: 45%; background: linear-gradient(var(--linea-verde), var(--linea-verde)) no-repeat; background-size: calc(100% - 10px) 100%; }
+.paso:last-child .linea { visibility: hidden; }
 .paso:not(:last-child) .linea::after { content: ""; position: absolute; right: 0; top: -5.5px;
   border: 7px solid transparent; border-left: 12px solid var(--linea-verde); border-right: 0; }
 .paso h3 { font: var(--t-titulo); }
@@ -136,7 +127,6 @@ a { color: inherit; }
 .paso code, .lectura code, .item code { font: 600 12px/16px ui-monospace, "Cascadia Code", Consolas, monospace;
   background: var(--superficie-2); padding: 1px 5px; border-radius: 4px; color: var(--texto); }
 
-/* ── Capítulo 3: línea de tiempo ── */
 .linea-tiempo { list-style: none; margin: 0; padding: 0; position: relative; }
 .linea-tiempo::before { content: ""; position: absolute; left: 140px; top: 6px; bottom: 6px; width: 2px; background: var(--grilla); }
 .etapa { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 var(--e6); padding-bottom: var(--e7); position: relative; }
@@ -158,7 +148,6 @@ a { color: inherit; }
 .nota.problema { border-left-color: var(--serie-2); }
 .nota.problema .etiqueta { color: #b84a1d; }
 
-/* ── Capítulos 4 y 5: decisiones y problemas ── */
 .grilla-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e6) var(--e7); }
 .item { border-top: 1px solid var(--tinta); padding-top: var(--e4); }
 .item h3 { font: var(--t-titulo); }
@@ -169,7 +158,6 @@ a { color: inherit; }
 .item.problema .etiqueta.sintoma { color: #b84a1d; }
 .item.problema .etiqueta.solucion { color: #157a55; }
 
-/* ── Capítulo 6: diseño ── */
 .fuentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); margin-bottom: var(--e7); }
 .fuente { border-top: 2px solid var(--grilla); padding-top: var(--e4); }
 .fuente.vigente { border-top-color: var(--tinta); }
@@ -187,8 +175,6 @@ a { color: inherit; }
 .sin-ejes i { width: 10px; background: var(--serie-1); border-radius: 2px 2px 0 0; opacity: .6; }
 .sin-ejes i:last-child { opacity: 1; }
 
-/* ── Cierre ── */
-/* Cierre: dos mitades separadas por una línea vertical */
 .cierre-mitades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cierre-mitad { display: grid; align-content: start; gap: var(--e5); padding-right: var(--e7); }
 .cierre-mitad + .cierre-mitad { padding: 0 0 0 var(--e7); border-left: 3px solid var(--linea-verde); }
@@ -197,16 +183,14 @@ a { color: inherit; }
 .cierre-grilla h3 { font: var(--t-titulo); margin-bottom: var(--e2); }
 .cierre-grilla p, .cierre-grilla li { font: var(--t-lectura); color: var(--texto-sec); }
 .cierre-grilla ul { margin: 0; padding-left: 22px; display: grid; gap: var(--e2); }
-.cierre-grilla li::marker { color: var(--serie-1); }   /* mismos bullets que en las otras láminas */
+.cierre-grilla li::marker { color: var(--serie-1); }
 .pie { margin-top: var(--e7); padding-top: var(--e4); color: var(--texto-muted); font: var(--t-chico);
   border-top: 1px solid var(--grilla); }
 
-/* ── Aparición al hacer scroll ── */
 .aparece { opacity: 0; transform: translateX(28px); transition: opacity .5s ease, transform .5s ease; }
 .aparece.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; transition: none; } }
 
-/* ── Láminas horizontales ── */
 html, body { height: 100%; }
 body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e5); }
 .carril {
@@ -223,12 +207,10 @@ body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e
   display: flex; flex-direction: column;
   padding: var(--e5) max(var(--e5), calc((100% - 1040px) / 2)) 76px;
 }
-/* Centrado vertical que no corta el contenido cuando la lámina es más alta que la pantalla */
 .cap > :first-child { margin-top: auto; }
 .cap > :last-child { margin-bottom: auto; }
 .cap-cab { margin-bottom: var(--e5); }
 
-/* Flechas y contador */
 .controles { position: fixed; right: calc(var(--e5) + var(--e4)); bottom: calc(var(--e5) + var(--e4)); z-index: 6; display: flex; align-items: center; gap: var(--e2); }
 .controles .contador { font: var(--t-chico); font-weight: 600; color: var(--texto-sec); font-variant-numeric: tabular-nums;
   margin-right: var(--e2); }
@@ -238,7 +220,6 @@ body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e
 .controles button:disabled { opacity: .35; cursor: default; }
 .controles svg { width: 18px; height: 18px; }
 
-/* Escritorio: las etapas del recorrido van de costado, como columnas sobre una línea */
 @media (min-width: 761px) {
   .linea-tiempo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--e5); }
   .linea-tiempo::before { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 2px; }
@@ -255,7 +236,6 @@ body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e
   .grilla-items { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e6) var(--e5); }
 }
 
-/* Portada: texto a la izquierda y el recorrido de los datos a la derecha */
 .junto { white-space: nowrap; }
 .cap.portada, .cap.ancha { padding-left: max(var(--e5), calc((100% - 1280px) / 2)); padding-right: max(var(--e5), calc((100% - 1280px) / 2)); }
 .portada-grilla { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--e7); align-items: center; }
@@ -279,7 +259,6 @@ body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e
   .tramo { height: 52px; }
 }
 
-/* ── Celular ── */
 @media (max-width: 760px) {
   body { padding: var(--e2) var(--e2) 0; }
   .cap { padding: var(--e5) var(--e4) 80px; }
@@ -315,12 +294,10 @@ body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e
   .largo { display: none; }
   .etapa-fecha br { display: none; }
 }
-/* Embebida en otra página (el portfolio): sin margen, sin borde y sin barra de progreso */
 html.embebida body { padding: 0; }
 html.embebida .carril { border: 0; }
 html.embebida .progreso { display: none; }
 html.embebida .controles { right: var(--e5); bottom: var(--e5); }
-/* Volver al portfolio (arriba a la izquierda); no aparece cuando está embebida */
 .volver { position: fixed; left: calc(var(--e5) + var(--e4)); top: calc(var(--e5) + var(--e4)); z-index: 6;
   display: inline-flex; align-items: center; gap: var(--e2); height: 40px; padding: 0 var(--e4) 0 var(--e3);
   border: 1px solid var(--borde); border-radius: 20px; background: var(--superficie); color: var(--texto);
@@ -336,7 +313,6 @@ html.embebida .volver { display: none; }
 
 <main class="carril" id="carril">
 
-<!-- 00 · Portada -->
 <section class="cap portada" id="inicio">
   <div class="portada-grilla">
     <div>
@@ -352,7 +328,6 @@ html.embebida .volver { display: none; }
   </div>
 </section>
 
-<!-- 01 · Punto de partida -->
 <section class="cap" id="origen">
   <div class="cap-cab aparece">
     <h2>¿Cómo llega la información inicial?</h2>
@@ -371,7 +346,6 @@ html.embebida .volver { display: none; }
   </div>
 </section>
 
-<!-- 03 · Arquitectura -->
 <section class="cap" id="arquitectura">
   <div class="cap-cab aparece">
     <h2>Cómo es el proceso</h2>
@@ -384,7 +358,6 @@ html.embebida .volver { display: none; }
   </ol>
 </section>
 
-<!-- Cómo se ve en Zepp -->
 <section class="cap" id="zepp">
   <div class="cap-cab aparece">
     <h2>Cómo se ve la información en Zepp</h2>
@@ -408,7 +381,6 @@ html.embebida .volver { display: none; }
   </div>
 </section>
 
-<!-- Cómo quiero ver la información -->
 <section class="cap ancha" id="tablero">
   <div class="cap-cab aparece">
     <h2>Cómo quiero ver la información</h2>
@@ -422,7 +394,6 @@ html.embebida .volver { display: none; }
   </div>
 </section>
 
-<!-- Capturas de la vista Carrera -->
 <section class="cap ancha" id="carrera">
   <div class="cap-cab aparece">
     <h2>Cómo quiero ver la información</h2>
@@ -446,7 +417,6 @@ html.embebida .volver { display: none; }
   </div>
 </section>
 
-<!-- 08 · Cierre -->
 <section class="cap" id="cierre">
   <div class="cierre-mitades">
     <div class="cierre-mitad aparece">
@@ -496,7 +466,7 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
   var btnSig = document.getElementById("siguiente");
   var suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var actual = -1;
-  var destino = null; // lámina a la que se está yendo (para tocar varias veces seguidas)
+  var destino = null;
   function base() { return destino !== null ? destino : actual; }
   function dosCifras(n) { return (n < 10 ? "0" : "") + n; }
 
@@ -506,7 +476,6 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
     carril.scrollTo({ left: i * carril.clientWidth, behavior: instantaneo || !suave ? "auto" : "smooth" });
   }
 
-  // Lámina actual: capítulo resaltado, contador, progreso y flechas
   function actualizar() {
     var i = Math.round(carril.scrollLeft / carril.clientWidth);
     if (i === destino) destino = null;
@@ -518,7 +487,6 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
     progreso.style.width = ((i + 1) / laminas.length) * 100 + "%";
     btnAnt.disabled = i === 0;
     btnSig.disabled = i === laminas.length - 1;
-    // Embebida no toca la dirección: dentro de un iframe eso movía la página de afuera
     if (history.replaceState && !document.documentElement.classList.contains("embebida")) history.replaceState(null, "", "#" + lamina.id);
   }
   var pendiente = false;
@@ -528,7 +496,6 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
     requestAnimationFrame(function () { pendiente = false; actualizar(); });
   }, { passive: true });
 
-  // Flechas y teclado
   btnAnt.addEventListener("click", function () { ir(base() - 1); });
   btnSig.addEventListener("click", function () { ir(base() + 1); });
   document.addEventListener("keydown", function (e) {
@@ -540,7 +507,6 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
     else if (k === "End") { e.preventDefault(); ir(laminas.length - 1); }
   });
 
-  // Rueda vertical: primero recorre la lámina si es más alta que la pantalla; después pasa de lámina
   var bloqueado = false;
   carril.addEventListener("wheel", function (e) {
     if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) < 4) return;
@@ -557,16 +523,11 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
 
   window.addEventListener("resize", function () { ir(actual, true); });
 
-  // Los bloques de cada lámina aparecen al llegar a ella (ver actualizar)
-
-  // Abrir en la lámina del enlace (#arquitectura, por ejemplo)
-  var inicial = laminas.findIndex(function (l) { return "#" + l.id === location.hash; });
+var inicial = laminas.findIndex(function (l) { return "#" + l.id === location.hash; });
   if (inicial > 0) ir(inicial, true);
   actualizar();
 })();
 
-  // Carruseles: una imagen a la vez, con flechas y puntos propios (las flechas del teclado siguen
-  // cambiando de lámina)
   document.querySelectorAll(".carrusel").forEach((c) => {
     const imgs = [...c.querySelectorAll(".carrusel-marco > img")];
     const puntos = [...c.querySelectorAll(".carrusel-puntos i")];

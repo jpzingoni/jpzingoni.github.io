@@ -1,17 +1,11 @@
-/* Estética tomada del tablero de entrenamiento (entrenamiento/app/DESIGN.md):
-   un token tipográfico por rol, interfaz en tinta neutra y color reservado para los datos.
-   Página continua: sin tarjetas, sin degradados, sin sombras, sin píldoras. */
 
-/* ── Fuentes: Space Grotesk (títulos) + Inter (texto) ── */
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* ── Tokens ── */
 :root {
     color-scheme: light;
     --fuente:         "Inter", system-ui, sans-serif;
     --fuente-titulos: "Space Grotesk", system-ui, sans-serif;
 
-    /* Tipografía: un token por rol (peso tamaño/interlineado familia) */
     --t-hero:     700 40px/44px var(--fuente-titulos);
     --t-kpi:      700 28px/32px var(--fuente-titulos);
     --t-pagina:   700 23px/30px var(--fuente-titulos);
@@ -20,40 +14,36 @@
     --t-control:  600 14px/20px var(--fuente);
     --t-chico:    400 13px/18px var(--fuente);
     --t-eje:      600 12px/16px var(--fuente);
-    --t-etiqueta: 700 11px/16px var(--fuente);   /* + mayúsculas y letter-spacing .06em */
+    --t-etiqueta: 700 11px/16px var(--fuente);
 
-    /* Espaciado, radios y controles */
     --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px;
     --radio: 10px; --radio-chico: 6px;
     --alto-control: 32px;
 
-    /* Interfaz neutra */
     --fondo-pagina: #f2f7f5;
     --fondo: #f9f9f7;
     --superficie: #ffffff;
     --superficie-2: #f0efec;
     --borde: rgba(11, 11, 11, 0.10);
     --texto: #0b0b0b;
-    --texto-sec: var(--texto);     /* los textos van en negro, como los títulos */
+    --texto-sec: var(--texto);
     --texto-muted: var(--texto);
     --grilla: #e1e0d9;
     --eje: #c3c2b7;
     --tinta: #0b0b0b;
     --seleccion: rgba(11, 11, 11, 0.06);
-    --linea-verde: #2f9e5f;   /* líneas de separación, como en la presentación del tablero (3px) */
-    --marco: #0f1b4c;   /* marco de la presentación y de las imágenes de proyectos: el azul de los botones del sitio anterior */
+    --linea-verde: #2f9e5f;
+    --marco: #0f1b4c;
 
-    /* Datos (solo en gráficos) */
-    --serie-1: #2a78d6;   /* azul */
-    --serie-2: #eb6834;   /* naranja */
-    --serie-3: #1baf7a;   /* agua */
-    --serie-4: #eda100;   /* amarillo */
+    --serie-1: #2a78d6;
+    --serie-2: #eb6834;
+    --serie-3: #1baf7a;
+    --serie-4: #eda100;
     --rampa-1: #b7d3f6;
     --rampa-3: #5598e7;
     --rampa-5: #1c5cab;
 }
 
-/* ── Base ── */
 * { box-sizing: border-box; }
 
 body {
@@ -76,7 +66,6 @@ a { color: var(--texto); }
     color: var(--texto-sec);
 }
 
-/* ── Header ── */
 header {
     height: 56px;
     background: var(--fondo-pagina);
@@ -127,8 +116,6 @@ nav ul li a {
 
 nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
 
-/* ── Hero ── */
-/* Secciones a todo el ancho, alternando el fondo general (verde claro) con bandas blancas */
 .hero-section { padding: var(--e6) 0; }
 
 .about-section,
@@ -140,9 +127,8 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
 
 .featured-section { padding-bottom: var(--e2); }
 
-/* ── Últimos proyectos: texto a la izquierda, presentación a la derecha ── */
 .latest-section .section-label,
-#trabajos-realizados .section-label { justify-content: center; }   /* títulos centrados */
+#trabajos-realizados .section-label { justify-content: center; }
 .latest-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
@@ -163,7 +149,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     border: 3px solid var(--marco);
 }
 .latest-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-/* Imágenes y carruseles de los proyectos: mismo marco azul que la presentación */
 .latest-media {
     border-radius: var(--radio);
     overflow: hidden;
@@ -173,8 +158,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
 .latest-media > img { display: block; width: 100%; height: auto; }
 .latest-card + .latest-card { margin-top: 48px; }
 .latest-botones { display: flex; flex-wrap: wrap; gap: var(--e2); }
-/* En escritorio la presentación se dibuja a 1200 × 675 y se achica entera para entrar
-   (src/script.js calcula --escala), así no se comprime ni aparece scroll */
 .latest-frame.escalada iframe {
     position: absolute;
     top: 0;
@@ -234,7 +217,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     font-weight: 600;
 }
 
-/* Widget de datos al azar */
 .hero-bottom {
     border-top: 3px solid var(--linea-verde);
     padding-top: var(--e5);
@@ -320,7 +302,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     margin-top: var(--e1);
 }
 
-/* ── About ── */
 .about-section { padding: var(--e6) 0; }
 
 .about-card {
@@ -351,7 +332,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     display: block;
 }
 
-/* ── Encabezado de sección ── */
 .section-label {
     display: flex;
     align-items: baseline;
@@ -360,15 +340,12 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     padding-top: var(--e6);
 }
 
-
 .section-title-label {
     font: var(--t-pagina);
     letter-spacing: -0.01em;
     color: var(--texto);
 }
 
-
-/* ── Tarjetas de proyecto ── */
 .project-card {
     margin-bottom: var(--e6);
     text-align: center;
@@ -425,12 +402,10 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     padding: 28px;
 }
 
-/* Fondos de color de cada informe en "Otros Proyectos" */
 .grad-basket { background: linear-gradient(135deg, #e8f4f8 0%, #c0d8ea 100%); }
 .grad-contab { background: linear-gradient(135deg, #f0e8f8 0%, #d8c0ea 100%); }
 .grad-sleep  { background: linear-gradient(135deg, #fff8e8 0%, #ffe0a0 100%); }
 .grad-censo  { background: linear-gradient(135deg, #f0f8ea 0%, #d0e8c0 100%); }
-/* Sección Infodash: el fondo verde que tenía la tarjeta de Estimaciones Agrícolas */
 #infodash { background: linear-gradient(135deg, #eaf4ea 0%, #c5ddc5 100%); padding-bottom: var(--e6); }
 
 .project-card-small h2 {
@@ -454,7 +429,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* ── Carrusel ── */
 .pico {
     width: 75%;
     height: auto;
@@ -472,7 +446,6 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
     opacity: 0.7;
 }
 
-/* ── Botones: alto 32px, radio chico, activo en tinta ── */
 .btn-primary {
     display: inline-flex !important;
     align-items: center;
@@ -490,10 +463,8 @@ nav ul li a:hover { background: var(--seleccion); color: var(--texto); }
 
 .btn-primary:hover { opacity: 0.82; }
 
-/* ── Otros proyectos ── */
 #trabajos-realizados { padding-bottom: var(--e6); }
 
-/* ── Footer ── */
 footer {
     background: var(--fondo-pagina);
     border-top: 1px solid var(--borde);
@@ -530,7 +501,6 @@ footer a:hover { text-decoration: underline; }
 
 .footer-icon:hover { opacity: 1; }
 
-/* ── Celular ── */
 @media (max-width: 768px) {
     .hero-identity {
         flex-direction: column;
@@ -564,5 +534,4 @@ footer a:hover { text-decoration: underline; }
     .section-label { padding-top: var(--e5); }
 }
 
-/* Palabras que no se cortan al final de la línea (por ejemplo, "co-fundador") */
 .junto { white-space: nowrap; }

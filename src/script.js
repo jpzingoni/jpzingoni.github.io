@@ -1,4 +1,3 @@
-// ─── LANGUAGE SWITCH ───
 let liLang = document.getElementById('changelang')
 let htmlElement = document.getElementById('espanol');
 
@@ -10,13 +9,10 @@ liLang.addEventListener('click', function(){
   }
 })
 
-// ─── RANDOM DATA FACTS WIDGET ───
 ;(function () {
   const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
 
-  // ── SVG generators ──
-
-  function hBar(items, maxVal, unit) {
+function hBar(items, maxVal, unit) {
     const vw = 400, vh = 190;
     const labelW = 90, padR = 40;
     const barX = labelW + 4, barMaxW = vw - labelW - padR - 4;
@@ -85,9 +81,7 @@ liLang.addEventListener('click', function(){
     return s;
   }
 
-  // ── Data ──
-
-  var popPoints = [
+var popPoints = [
     { x: 1800, y: 1 }, { x: 1930, y: 2 }, { x: 1960, y: 3 },
     { x: 1975, y: 4 }, { x: 1987, y: 5 }, { x: 1999, y: 6 },
     { x: 2011, y: 7 }, { x: 2022, y: 8 }
@@ -224,7 +218,6 @@ liLang.addEventListener('click', function(){
     ]
   };
 
-  // ── Widget logic ──
   var pool = facts[lang] || facts.en;
   var nextLabel   = lang === 'es' ? 'Otro dato →' : 'Next fact →';
   var captionText = lang === 'es' ? '* Datos aproximados' : '* Approximate data';
@@ -251,7 +244,7 @@ liLang.addEventListener('click', function(){
 
     dataTrigger.style.display = 'none';
     dataPanel.classList.remove('visible');
-    void dataPanel.offsetWidth; // force reflow for animation
+    void dataPanel.offsetWidth;
     dataPanel.style.display = 'flex';
     dataPanel.classList.add('visible');
 
@@ -261,8 +254,6 @@ liLang.addEventListener('click', function(){
   if (btnRandom) btnRandom.addEventListener('click', showFact);
 })();
 
-// Últimos proyectos: la presentación embebida se dibuja a 1200 × 675 y se achica entera
-// para entrar en su recuadro. En pantallas angostas usa su propio diseño de celular.
 (function () {
     var marcos = document.querySelectorAll(".latest-frame");
     if (!marcos.length || !window.ResizeObserver) return;
