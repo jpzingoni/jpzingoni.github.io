@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From my watch to a dashboard</title>
+<meta name="description" content="How I built a training data pipeline: from an Amazfit watch to Intervals.icu, CSV files on GitHub Actions and a static web dashboard.">
+<!-- Misma tipografía que el portfolio: Space Grotesk (títulos) + Inter (texto) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;700&family=Barlow+Semi+Condensed:wght@600&family=Montserrat:wght@600&family=Nunito:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Estética del portfolio: un token por rol, interfaz en tinta y color solo en los datos.
+   Página continua: sin tarjetas, sin degradados, sin sombras. */
+:root {
+  color-scheme: light;
+  --fuente: "Inter", system-ui, sans-serif;
+  --fuente-titulos: "Space Grotesk", system-ui, sans-serif;
+  --t-hero:     700 clamp(28px, 3.4vw, 40px)/1.15 var(--fuente-titulos);
+  --t-kpi:      700 28px/32px var(--fuente-titulos);
+  --t-pagina:   700 clamp(24px, 3.4vw, 32px)/1.15 var(--fuente-titulos);
+  --t-titulo:   700 18px/24px var(--fuente-titulos);
+  --t-lectura:  400 16px/26px var(--fuente);
+  --t-base:     400 14px/20px var(--fuente);
+  --t-chico:    400 12px/16px var(--fuente);
+  --t-etiqueta: 700 10px/14px var(--fuente);
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px; --e8: 80px;
+  --radio: 10px; --radio-chico: 6px;
+  --fondo-pagina: #f2f7f5;
+  --superficie: #ffffff;
+  --superficie-2: #f0efec;
+  --borde: rgba(11, 11, 11, 0.10);
+  --texto: #0b0b0b;
+  --texto-sec: var(--texto);   /* los textos van en negro, como los títulos */
+  --texto-muted: #6f6e69;
+  --grilla: #e1e0d9;
+  --eje: #c3c2b7;
+  --tinta: #0b0b0b;
+  --serie-1: #2a78d6;   /* carrera / datos */
+  --serie-2: #eb6834;   /* problemas */
+  --serie-3: #1baf7a;   /* decisiones / bien */
+  --serie-4: #eda100;   /* diseño */
+  --dia-ganado: #2f9e5f;
+  --linea-verde: var(--dia-ganado);   /* todas las líneas de separación y de flujo (3px) */
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--superficie); color: var(--texto); font: var(--t-base); }
+h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.num { font-variant-numeric: tabular-nums; }
+.etiqueta { font: var(--t-etiqueta); text-transform: uppercase; letter-spacing: 0.06em; color: var(--texto-sec); }
+
+.progreso { position: fixed; z-index: 6; left: 0; top: 0; height: 2px; width: 0; background: var(--serie-1); }
+
+/* ── Estructura ── */
+.cap-cab { display: grid; gap: var(--e3); max-width: 720px; margin-bottom: var(--e7); }
+.cap-cab h2 { font: var(--t-pagina); letter-spacing: -0.01em; }
+.cap-cab p { font: var(--t-lectura); color: var(--texto-sec); }
+.objetivo { display: grid; gap: var(--e3); border-top: 3px solid var(--linea-verde); padding-top: var(--e6); }
+.objetivo h2 { font: var(--t-pagina); letter-spacing: -0.01em; }
+.objetivo > p { font: var(--t-lectura); color: var(--texto-sec); }
+.objetivos { margin: 0; padding-left: 22px; display: grid; gap: var(--e2); font: var(--t-lectura); color: var(--texto); }
+.objetivos li::marker { color: var(--serie-1); }
+.limitaciones { display: grid; gap: var(--e4); }
+.limitaciones > p { font: var(--t-lectura); color: var(--texto-sec); }
+.tablero-grilla { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); gap: var(--e6); align-items: center; }
+.tablero-texto { display: grid; gap: var(--e4); }
+.tablero-texto p { font: var(--t-lectura); color: var(--texto-sec); }
+/* Carrusel: una captura a la vez, del mismo tamaño que la de "Este mes" */
+.carrusel { display: grid; gap: var(--e3); justify-items: center; }
+.carrusel-marco { display: grid; }
+.carrusel-marco > img { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+.carrusel-marco > img.activa { opacity: 1; visibility: visible; }
+.carrusel-nav { display: flex; align-items: center; gap: var(--e3); }
+.carrusel-nav button { width: 32px; height: 32px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--borde); border-radius: 50%; background: var(--superficie); color: var(--texto); }
+.carrusel-nav button:hover { border-color: var(--tinta); }
+.carrusel-nav svg { width: 16px; height: 16px; }
+.carrusel-puntos { display: flex; gap: var(--e2); }
+.carrusel-puntos i { width: 8px; height: 8px; border-radius: 50%; background: var(--eje); }
+.carrusel-puntos i.activo { background: var(--tinta); }
+.captura-tablero { display: block; max-width: 100%; max-height: min(66vh, 620px); width: auto; height: auto; border: 1px solid var(--eje); border-radius: 0; }
+.zepp-grilla { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--e7); align-items: center; }
+.capturas { display: flex; justify-content: flex-start; gap: var(--e4); }
+.capturas img { height: min(62vh, 560px); width: auto; max-width: calc((100% - 32px) / 3); object-fit: contain; border-radius: 14px; border: 1px solid var(--eje); background: #1c1d21; }
+.lectura { font: var(--t-lectura); color: var(--texto-sec); }
+
+/* ── Portada ── */
+.portada h1 { font: var(--t-hero); font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.02em; margin: var(--e3) 0 var(--e5); }
+.portada .bajada { font: var(--t-lectura); font-size: 18px; line-height: 28px; color: var(--texto-sec); max-width: 640px; }
+
+/* ── Capítulo 1: el ritmo promedio engaña ── */
+.sesion { margin-top: var(--e5); }
+.sesion-barra { display: flex; height: 56px; border-radius: var(--radio-chico); overflow: hidden; }
+.sesion-barra div { display: flex; flex-direction: column; justify-content: center; padding: 0 var(--e3);
+  font: var(--t-chico); color: #fff; min-width: 0; }
+.sesion-barra b { font: 700 13px/16px var(--fuente); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fase-cal { background: #9fa8b3; flex: 5; }
+.sesion-barra .fase-cal { min-width: 128px; }
+.fase-bloque { background: var(--serie-1); flex: 28; }
+.fase-calma { background: #c3c8ce; flex: 22; color: var(--texto) !important; }
+.corto { display: none; }
+@media (max-width: 760px) { .corto { display: inline; } }
+.sesion-eje { display: flex; justify-content: space-between; margin-top: var(--e2); color: var(--texto-muted); font: var(--t-chico); }
+.comparar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e6); margin-top: var(--e6); }
+.comparar div { border-top: 2px solid var(--grilla); padding-top: var(--e4); }
+.comparar div.bien { border-top-color: var(--serie-1); }
+.comparar b { display: block; font: var(--t-hero); font-size: 44px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.comparar .tachado { color: var(--texto-muted); text-decoration: line-through; text-decoration-thickness: 2px; }
+.comparar p { margin-top: var(--e2); color: var(--texto-sec); font: var(--t-lectura); }
+
+/* ── Capítulo 2: arquitectura ── */
+.flujo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; align-items: stretch; counter-reset: paso; }
+.paso { position: relative; padding: var(--e4) var(--e4) var(--e4) 0; display: flex; flex-direction: column; }
+.paso img, .paso .paso-icono { order: -1; width: 64px; height: 64px; object-fit: contain; margin-bottom: var(--e4); }
+.paso::before { counter-increment: paso; content: counter(paso, decimal-leading-zero);
+  display: block; font: var(--t-etiqueta); letter-spacing: 0.06em; color: var(--texto); margin-bottom: var(--e3); }
+.paso .linea { height: 3px; background: var(--linea-verde); margin-bottom: var(--e4); position: relative; }
+.paso .linea { width: 45%; background: linear-gradient(var(--linea-verde), var(--linea-verde)) no-repeat; background-size: calc(100% - 10px) 100%; }   /* flecha corta; el trazo termina dentro de la punta para que no asome */
+.paso:last-child .linea { visibility: hidden; }   /* el último paso no lleva flecha (se guarda el lugar para alinear) */
+.paso:not(:last-child) .linea::after { content: ""; position: absolute; right: 0; top: -5.5px;
+  border: 7px solid transparent; border-left: 12px solid var(--linea-verde); border-right: 0; }
+.paso h3 { font: var(--t-titulo); }
+.paso p { margin-top: var(--e2); color: var(--texto-sec); }
+.paso code, .lectura code, .item code { font: 600 12px/16px ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: var(--superficie-2); padding: 1px 5px; border-radius: 4px; color: var(--texto); }
+
+/* ── Capítulo 3: línea de tiempo ── */
+.linea-tiempo { list-style: none; margin: 0; padding: 0; position: relative; }
+.linea-tiempo::before { content: ""; position: absolute; left: 140px; top: 6px; bottom: 6px; width: 2px; background: var(--grilla); }
+.etapa { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 var(--e6); padding-bottom: var(--e7); position: relative; }
+.etapa:last-child { padding-bottom: 0; }
+.etapa-fecha { padding-right: var(--e5); text-align: right; }
+.etapa-fecha b { display: block; font: var(--t-titulo); font-variant-numeric: tabular-nums; }
+.etapa-fecha span { color: var(--texto-muted); font: var(--t-chico); }
+.etapa::after { content: ""; position: absolute; left: 135px; top: 6px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--fondo-pagina); border: 2px solid var(--tinta); }
+.etapa-cuerpo { padding-left: var(--e2); }
+.etapa-cuerpo h3 { font: var(--t-titulo); font-size: 20px; line-height: 26px; }
+.etapa-cuerpo > p { margin-top: var(--e2); font: var(--t-lectura); color: var(--texto-sec); max-width: 680px; }
+.notas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e4); margin-top: var(--e4); max-width: 760px; }
+.nota { border-left: 2px solid var(--grilla); padding-left: var(--e3); }
+.nota .etiqueta { display: block; margin-bottom: var(--e1); }
+.nota p { color: var(--texto-sec); }
+.nota.decision { border-left-color: var(--serie-3); }
+.nota.decision .etiqueta { color: #157a55; }
+.nota.problema { border-left-color: var(--serie-2); }
+.nota.problema .etiqueta { color: #b84a1d; }
+
+/* ── Capítulos 4 y 5: decisiones y problemas ── */
+.grilla-items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e6) var(--e7); }
+.item { border-top: 1px solid var(--tinta); padding-top: var(--e4); }
+.item h3 { font: var(--t-titulo); }
+.item p { margin-top: var(--e2); font: var(--t-lectura); color: var(--texto-sec); }
+.item .par { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: var(--e1) var(--e3); margin-top: var(--e3); }
+.item .par .etiqueta { padding-top: 5px; }
+.item .par p { margin: 0; }
+.item.problema .etiqueta.sintoma { color: #b84a1d; }
+.item.problema .etiqueta.solucion { color: #157a55; }
+
+/* ── Capítulo 6: diseño ── */
+.fuentes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--e4); margin-bottom: var(--e7); }
+.fuente { border-top: 2px solid var(--grilla); padding-top: var(--e4); }
+.fuente.vigente { border-top-color: var(--tinta); }
+.fuente .muestra { font-size: 30px; line-height: 36px; margin: var(--e2) 0; color: var(--texto); }
+.fuente p { color: var(--texto-sec); }
+.reglas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e5); }
+.regla h3 { font: var(--t-titulo); margin: var(--e3) 0 var(--e2); }
+.regla p { color: var(--texto-sec); font: var(--t-lectura); }
+.mini-cal { display: grid; grid-template-columns: repeat(7, 22px); gap: 4px; }
+.mini-cal i { width: 22px; height: 22px; border-radius: 4px; background: #ececec; }
+.mini-cal i.g { background: var(--dia-ganado); }
+.colores { display: flex; gap: 6px; }
+.colores i { width: 22px; height: 22px; border-radius: 4px; }
+.sin-ejes { display: flex; gap: 6px; align-items: flex-end; height: 22px; }
+.sin-ejes i { width: 10px; background: var(--serie-1); border-radius: 2px 2px 0 0; opacity: .6; }
+.sin-ejes i:last-child { opacity: 1; }
+
+/* ── Cierre ── */
+/* Cierre: dos mitades separadas por una línea vertical */
+.cierre-mitades { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cierre-mitad { display: grid; align-content: start; gap: var(--e5); padding-right: var(--e7); }
+.cierre-mitad + .cierre-mitad { padding: 0 0 0 var(--e7); border-left: 3px solid var(--linea-verde); }
+.cierre-mitad h2 { font: var(--t-pagina); letter-spacing: -0.01em; }
+.cierre-grilla { display: grid; gap: var(--e5); }
+.cierre-grilla h3 { font: var(--t-titulo); margin-bottom: var(--e2); }
+.cierre-grilla p, .cierre-grilla li { font: var(--t-lectura); color: var(--texto-sec); }
+.cierre-grilla ul { margin: 0; padding-left: 22px; display: grid; gap: var(--e2); }
+.cierre-grilla li::marker { color: var(--serie-1); }   /* mismos bullets que en las otras láminas */
+.pie { margin-top: var(--e7); padding-top: var(--e4); color: var(--texto-muted); font: var(--t-chico);
+  border-top: 1px solid var(--grilla); }
+
+/* ── Aparición al hacer scroll ── */
+.aparece { opacity: 0; transform: translateX(28px); transition: opacity .5s ease, transform .5s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .aparece { opacity: 1; transform: none; transition: none; } }
+
+/* ── Láminas horizontales ── */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; overflow: hidden; padding: var(--e5); }
+.carril {
+  flex: 1; min-height: 0; display: flex;
+  background: var(--fondo-pagina); border: 1px solid var(--eje); border-radius: 0;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+}
+.carril::-webkit-scrollbar { display: none; }
+.cap {
+  flex: 0 0 100%; width: 100%; height: 100%; max-width: none; margin: 0;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: thin;
+  scroll-snap-align: start;
+  display: flex; flex-direction: column;
+  padding: var(--e5) max(var(--e5), calc((100% - 1040px) / 2)) 76px;
+}
+/* Centrado vertical que no corta el contenido cuando la lámina es más alta que la pantalla */
+.cap > :first-child { margin-top: auto; }
+.cap > :last-child { margin-bottom: auto; }
+.cap-cab { margin-bottom: var(--e5); }
+
+/* Flechas y contador */
+.controles { position: fixed; right: calc(var(--e5) + var(--e4)); bottom: calc(var(--e5) + var(--e4)); z-index: 6; display: flex; align-items: center; gap: var(--e2); }
+.controles .contador { font: var(--t-chico); font-weight: 600; color: var(--texto-sec); font-variant-numeric: tabular-nums;
+  margin-right: var(--e2); }
+.controles button { width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--borde); border-radius: 50%; background: var(--superficie); color: var(--texto); }
+.controles button:hover:not(:disabled) { border-color: var(--tinta); }
+.controles button:disabled { opacity: .35; cursor: default; }
+.controles svg { width: 18px; height: 18px; }
+
+/* Escritorio: las etapas del recorrido van de costado, como columnas sobre una línea */
+@media (min-width: 761px) {
+  .linea-tiempo { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--e5); }
+  .linea-tiempo::before { left: 0; right: 0; top: 6px; bottom: auto; width: auto; height: 2px; }
+  .etapa { grid-template-columns: minmax(0, 1fr); align-content: start; padding: var(--e6) 0 0; }
+  .etapa::after { left: 0; top: 1px; }
+  .etapa-fecha { text-align: left; padding: 0 0 var(--e1); }
+  .etapa-fecha b { white-space: nowrap; }
+  .etapa-fecha br { display: none; }
+  .etapa-cuerpo { padding-left: 0; }
+  .etapa-cuerpo > p { font: var(--t-base); }
+  .notas { grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
+}
+@media (min-width: 1000px) {
+  .grilla-items { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e6) var(--e5); }
+}
+
+/* Portada: texto a la izquierda y el recorrido de los datos a la derecha */
+.junto { white-space: nowrap; }
+.cap.portada, .cap.ancha { padding-left: max(var(--e5), calc((100% - 1280px) / 2)); padding-right: max(var(--e5), calc((100% - 1280px) / 2)); }
+.portada-grilla { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--e7); align-items: center; }
+.ruta { list-style: none; margin: 0; padding: 0; display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr) 64px minmax(0, 1fr); align-items: start; }
+.nodo { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--e1); }
+.nodo img { width: 84px; height: 84px; object-fit: contain; }
+.tramo { position: relative; height: 84px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; }
+.tramo i { display: block; position: relative; width: 100%; height: 3px;
+  background: repeating-linear-gradient(90deg, var(--linea-verde) 0 6px, transparent 6px 11px); background-size: 22px 3px;
+  animation: avanza 1.2s linear infinite; }
+.tramo i::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left: 7px solid var(--linea-verde); border-right: 0; }
+@keyframes avanza { to { background-position: 22px 0; } }
+@media (prefers-reduced-motion: reduce) { .tramo i { animation: none; } }
+@media (max-width: 1000px) {
+  .portada-grilla { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
+}
+@media (max-width: 760px) {
+  .ruta { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr) 36px minmax(0, 1fr); }
+  .nodo img { width: 52px; height: 52px; }
+  .tramo { height: 52px; }
+}
+
+/* ── Celular ── */
+@media (max-width: 760px) {
+  body { padding: var(--e2) var(--e2) 0; }
+  .cap { padding: var(--e5) var(--e4) 80px; }
+  .cap.portada, .cap.ancha { padding-left: var(--e4); padding-right: var(--e4); }
+  .junto { white-space: normal; }
+  .controles { left: 0; right: 0; bottom: 0; justify-content: flex-end; padding: var(--e2) var(--e4);
+    background: color-mix(in srgb, var(--fondo-pagina) 94%, transparent); backdrop-filter: blur(6px);
+    border-top: 1px solid var(--borde); }
+  .controles .contador { margin-right: auto; }
+  .zepp-grilla { grid-template-columns: minmax(0, 1fr); gap: var(--e5); }
+  .tablero-grilla { grid-template-columns: minmax(0, 1fr); gap: var(--e5); }
+  .capturas { gap: var(--e2); }
+  .capturas img { height: auto; max-width: none; width: calc((100% - 16px) / 3); border-radius: 8px; }
+  .comparar, .grilla-items, .notas, .reglas, .cierre-grilla { grid-template-columns: minmax(0, 1fr); }
+  .cierre-mitades { grid-template-columns: minmax(0, 1fr); gap: var(--e6); }
+  .cierre-mitad, .cierre-mitad + .cierre-mitad { padding: 0; border-left: 0; }
+  .cierre-mitad + .cierre-mitad { padding-top: var(--e6); border-top: 3px solid var(--linea-verde); }
+  .flujo { grid-template-columns: minmax(0, 1fr); }
+  .paso { padding: 0 0 var(--e5) var(--e5); border-left: 3px solid var(--linea-verde); }
+  .paso:last-child { padding-bottom: 0; }
+  .paso .linea { display: none; }
+  .fuentes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .linea-tiempo::before { left: 5px; }
+  .etapa { grid-template-columns: minmax(0, 1fr); padding-left: var(--e6); }
+  .etapa::after { left: 0; }
+  .etapa-fecha { text-align: left; padding: 0 0 var(--e2); }
+  .etapa-fecha b, .etapa-fecha span { display: inline; }
+  .etapa-fecha span::before { content: " · "; }
+  .etapa-cuerpo { padding-left: 0; }
+  .sesion-barra div { padding: 0 var(--e2); }
+  .comparar b { font-size: 36px; }
+  .sesion-barra .fase-cal { min-width: 78px; }
+  .largo { display: none; }
+  .etapa-fecha br { display: none; }
+}
+/* Embebida en otra página (el portfolio): sin margen, sin borde y sin barra de progreso */
+html.embebida body { padding: 0; }
+html.embebida .carril { border: 0; }
+html.embebida .progreso { display: none; }
+html.embebida .controles { right: var(--e5); bottom: var(--e5); }
+/* Volver al portfolio (arriba a la izquierda); no aparece cuando está embebida */
+.volver { position: fixed; left: calc(var(--e5) + var(--e4)); top: calc(var(--e5) + var(--e4)); z-index: 6;
+  display: inline-flex; align-items: center; gap: var(--e2); height: 40px; padding: 0 var(--e4) 0 var(--e3);
+  border: 1px solid var(--borde); border-radius: 20px; background: var(--superficie); color: var(--texto);
+  font: var(--t-base); font-weight: 600; text-decoration: none; }
+.volver:hover { border-color: var(--tinta); }
+.volver svg { width: 18px; height: 18px; }
+html.embebida .volver { display: none; }
+</style>
+</head>
+<body>
+
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+
+<main class="carril" id="carril">
+
+<!-- 00 · Portada -->
+<section class="cap portada" id="inicio">
+  <div class="portada-grilla">
+    <div>
+      <h1>The journey to a personalized <span class="junto">training dashboard.</span><br>From the watch to the visuals</h1>
+    </div>
+    <ol class="ruta aparece" aria-label="Data journey">
+      <li class="nodo"><img src="imagenes/smartwatch.png" alt="Amazfit watch"></li>
+      <li class="tramo" aria-hidden="true"><i></i></li>
+      <li class="nodo"><img src="imagenes/intervals-icu.svg" alt="Intervals.icu"></li>
+      <li class="tramo" aria-hidden="true"><i></i></li>
+      <li class="nodo"><img src="imagenes/data-governance.png" alt="Web dashboard"></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 01 · Punto de partida -->
+<section class="cap" id="origen">
+  <div class="cap-cab aparece">
+    <h2>Where does the data come from?</h2>
+    <p>Amazfit watches connect to the phone through the Zepp app, where all the recorded
+    data can be viewed. The app comes with fixed views and has limitations when it comes
+    to looking at the data.</p>
+  </div>
+  <div class="objetivo aparece">
+    <h2>Dashboard goal</h2>
+    <p>To customize the visuals and see the information the way I want:</p>
+    <ul class="objetivos">
+      <li>Bring different data together in a single view</li>
+      <li>Segment and clean out information that isn't relevant</li>
+      <li>Complement it with external information</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 03 · Arquitectura -->
+<section class="cap" id="arquitectura">
+  <div class="cap-cab aparece">
+    <h2>How the process works</h2>
+  </div>
+  <ol class="flujo aparece" aria-label="Data flow">
+    <li class="paso"><img src="imagenes/smartwatch.png" alt=""><div class="linea"></div><h3>Amazfit Active 2 + Zepp</h3><p>The watch records the data and syncs with Zepp, where it is stored in the app.</p></li>
+    <li class="paso"><img src="imagenes/intervals-icu.svg" alt=""><div class="linea"></div><h3>Connection to Intervals.icu</h3><p>Intervals.icu integrates with Zepp, so the data can be retrieved through an API.</p></li>
+    <li class="paso"><svg class="paso-icono" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 48h26a12 12 0 0 0 1.6-23.9A16 16 0 0 0 17 22.5 12.8 12.8 0 0 0 20 48z" fill="#cfe2f8" stroke="#2a78d6" stroke-width="3" stroke-linejoin="round"/><path d="M32 42V28m-6 6 6-6 6 6" fill="none" stroke="#0b0b0b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="linea"></div><h3>Up-to-date data</h3><p>An ETL process uploads the information to the cloud so it is always available.</p></li>
+    <li class="paso"><img src="imagenes/data-governance.png" alt=""><div class="linea"></div><h3>The final dashboard</h3><p>The dashboard reads the information from the cloud and turns it into the different visuals.</p></li>
+  </ol>
+</section>
+
+<!-- Cómo se ve en Zepp -->
+<section class="cap" id="zepp">
+  <div class="cap-cab aparece">
+    <h2>How the information looks in Zepp</h2>
+  </div>
+  <div class="zepp-grilla">
+  <div class="capturas aparece">
+    <img src="imagenes/zepp-inicio.jpeg" alt="Zepp: home screen with steps, HybridCharge and effort">
+    <img src="imagenes/zepp-ejercicio.jpeg" alt="Zepp: training history and calendar">
+    <img src="imagenes/zepp-sesion.jpeg?v=2" alt="Zepp: detail of a run with the pace chart">
+  </div>
+  <div class="limitaciones aparece">
+    <p>Zepp provides very complete information, but I kept running into these limitations:</p>
+    <ul class="objetivos">
+      <li>The information is split up, with no way to group it.</li>
+      <li>Internal data only, with no way to add external information.</li>
+      <li>The training data included information I didn't use and preferred to leave out.</li>
+      <li>Workout times cover the whole session, regardless of any rest intervals.</li>
+      <li>The information was only available in the phone app and I couldn't see it on my computer.</li>
+    </ul>
+  </div>
+  </div>
+</section>
+
+<!-- Cómo quiero ver la información -->
+<section class="cap ancha" id="tablero">
+  <div class="cap-cab aparece">
+    <h2>How I want to see the information</h2>
+  </div>
+  <div class="tablero-grilla">
+    <img class="captura-tablero aparece" src="imagenes/tablero_mes.png?v=3" alt="Training dashboard: monthly overview with calendar, activities, goals and daily steps">
+    <ul class="objetivos tablero-texto aparece">
+      <li>Customizing the dashboard lets me see and arrange the information I want. My idea was to have a quick view of the month, to set goals and see how my training has evolved.</li>
+      <li>The information is grouped by the activities I spend the most time on, so I can track them and know what I need to improve or adjust.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Capturas de la vista Carrera -->
+<section class="cap ancha" id="carrera">
+  <div class="cap-cab aparece">
+    <h2>How I want to see the information</h2>
+  </div>
+  <div class="tablero-grilla">
+    <div class="carrusel aparece" aria-roledescription="carousel" aria-label="Running view of the dashboard">
+      <div class="carrusel-marco">
+        <img class="captura-tablero activa" src="imagenes/tablero_carerra_01.png" alt="Dashboard, Running view in Summary mode: session detail with metrics for the training block and the whole session">
+        <img class="captura-tablero" src="imagenes/tablero_carerra_02.png" alt="Dashboard, Running view in Charts mode: pace throughout the session by template and time in each zone">
+      </div>
+      <div class="carrusel-nav">
+        <button type="button" class="carrusel-ant" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="carrusel-puntos"><i class="activo"></i><i></i></span>
+        <button type="button" class="carrusel-sig" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <ul class="objetivos tablero-texto aparece">
+      <li>Zepp lets you create workout templates. With the customized dashboard I can group them to compare and analyze the different sessions I do of each template.</li>
+      <li>My templates are organized into blocks. In my dashboard I can split the times internally to see the net training block, something that wasn't possible in Zepp.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 08 · Cierre -->
+<section class="cap" id="cierre">
+  <div class="cierre-mitades">
+    <div class="cierre-mitad aparece">
+      <h2>What I learned along the way</h2>
+      <div class="cierre-grilla">
+        <div>
+          <ul>
+            <li>Exploring the different ways Zepp integrates with other apps, and choosing Intervals.icu because it was the most complete option for my goal.</li>
+            <li>Adapting and adjusting my first ideas to the information Intervals.icu makes available.</li>
+            <li>How to split and organize the project into parts, and keep a complete record of the changes and decisions made along the way.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="cierre-mitad aparece">
+      <h2>What could be added next?</h2>
+      <div class="cierre-grilla">
+        <div>
+          <ul>
+            <li>A "Training assistant" tab that analyzes session data and suggests exercises to improve, based on what you want to achieve.</li>
+            <li>Exploring other apps, training blogs and sports analytics to make use of information that is discarded today.</li>
+            <li>Planning different training goals and then comparing them against the actual data to keep adapting them.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<a class="volver" id="volver" href="../../index.html#ultimos-proyectos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</a>
+<div class="controles" aria-label="Navigation">
+  <span class="contador" id="contador" aria-live="polite">01 / 10</span>
+  <button type="button" id="anterior" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" id="siguiente" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+
+<script>
+if (window.self !== window.top) document.documentElement.classList.add("embebida");
+(function () {
+  var carril = document.getElementById("carril");
+  var laminas = Array.prototype.slice.call(carril.querySelectorAll(".cap"));
+  var contador = document.getElementById("contador");
+  var progreso = document.getElementById("progreso");
+  var btnAnt = document.getElementById("anterior");
+  var btnSig = document.getElementById("siguiente");
+  var suave = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var actual = -1;
+  var destino = null; // lámina a la que se está yendo (para tocar varias veces seguidas)
+  function base() { return destino !== null ? destino : actual; }
+  function dosCifras(n) { return (n < 10 ? "0" : "") + n; }
+
+  function ir(i, instantaneo) {
+    i = Math.max(0, Math.min(laminas.length - 1, i));
+    destino = i;
+    carril.scrollTo({ left: i * carril.clientWidth, behavior: instantaneo || !suave ? "auto" : "smooth" });
+  }
+
+  // Lámina actual: capítulo resaltado, contador, progreso y flechas
+  function actualizar() {
+    var i = Math.round(carril.scrollLeft / carril.clientWidth);
+    if (i === destino) destino = null;
+    if (i === actual) return;
+    actual = i;
+    var lamina = laminas[i];
+    Array.prototype.forEach.call(lamina.querySelectorAll(".aparece"), function (b) { b.classList.add("visible"); });
+    contador.textContent = dosCifras(i + 1) + " / " + dosCifras(laminas.length);
+    progreso.style.width = ((i + 1) / laminas.length) * 100 + "%";
+    btnAnt.disabled = i === 0;
+    btnSig.disabled = i === laminas.length - 1;
+    if (history.replaceState) history.replaceState(null, "", "#" + lamina.id);
+  }
+  var pendiente = false;
+  carril.addEventListener("scroll", function () {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(function () { pendiente = false; actualizar(); });
+  }, { passive: true });
+
+  // Flechas y teclado
+  btnAnt.addEventListener("click", function () { ir(base() - 1); });
+  btnSig.addEventListener("click", function () { ir(base() + 1); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.shiftKey)) { e.preventDefault(); ir(base() + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp" || (k === " " && e.shiftKey)) { e.preventDefault(); ir(base() - 1); }
+    else if (k === "Home") { e.preventDefault(); ir(0); }
+    else if (k === "End") { e.preventDefault(); ir(laminas.length - 1); }
+  });
+
+  // Rueda vertical: primero recorre la lámina si es más alta que la pantalla; después pasa de lámina
+  var bloqueado = false;
+  carril.addEventListener("wheel", function (e) {
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || Math.abs(e.deltaY) < 4) return;
+    var lamina = laminas[actual];
+    var baja = e.deltaY > 0;
+    if (baja && lamina.scrollTop + lamina.clientHeight < lamina.scrollHeight - 2) return;
+    if (!baja && lamina.scrollTop > 0) return;
+    e.preventDefault();
+    if (bloqueado) return;
+    bloqueado = true;
+    setTimeout(function () { bloqueado = false; }, 800);
+    ir(base() + (baja ? 1 : -1));
+  }, { passive: false });
+
+  window.addEventListener("resize", function () { ir(actual, true); });
+
+  // Los bloques de cada lámina aparecen al llegar a ella (ver actualizar)
+
+  // Abrir en la lámina del enlace (#arquitectura, por ejemplo)
+  var inicial = laminas.findIndex(function (l) { return "#" + l.id === location.hash; });
+  if (inicial > 0) ir(inicial, true);
+  actualizar();
+})();
+
+  // Carruseles: una imagen a la vez, con flechas y puntos propios (las flechas del teclado siguen
+  // cambiando de lámina)
+  document.querySelectorAll(".carrusel").forEach((c) => {
+    const imgs = [...c.querySelectorAll(".carrusel-marco > img")];
+    const puntos = [...c.querySelectorAll(".carrusel-puntos i")];
+    let i = 0;
+    const mostrar = (n) => {
+      i = (n + imgs.length) % imgs.length;
+      imgs.forEach((img, k) => img.classList.toggle("activa", k === i));
+      puntos.forEach((p, k) => p.classList.toggle("activo", k === i));
+    };
+    c.querySelector(".carrusel-ant").addEventListener("click", () => mostrar(i - 1));
+    c.querySelector(".carrusel-sig").addEventListener("click", () => mostrar(i + 1));
+  });
+</script>
+</body>
+</html>

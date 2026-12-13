@@ -26,11 +26,11 @@ liLang.addEventListener('click', function(){
     items.forEach(function(d, i) {
       const cy = slotH * i + slotH / 2;
       const bw = (d.value / maxVal) * barMaxW;
-      s += `<rect x="${barX}" y="${(cy - barH / 2).toFixed(1)}" width="${barMaxW}" height="${barH}" rx="4" fill="#f3f4f6"/>`;
-      s += `<rect x="${barX}" y="${(cy - barH / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="4" fill="#0f1b4c" opacity="0.82"/>`;
-      s += `<text x="${labelW}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="#6b7280">${d.label}</text>`;
+      s += `<rect x="${barX}" y="${(cy - barH / 2).toFixed(1)}" width="${barMaxW}" height="${barH}" rx="4" style="fill:var(--superficie-2)"/>`;
+      s += `<rect x="${barX}" y="${(cy - barH / 2).toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="4" style="fill:var(--serie-1)"/>`;
+      s += `<text x="${labelW}" y="${(cy + 4).toFixed(1)}" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="10" style="fill:var(--texto-sec)">${d.label}</text>`;
       const valText = unit ? d.value + unit : d.value;
-      s += `<text x="${(barX + bw + 5).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-family="Inter,sans-serif" font-size="9.5" fill="#6b7280">${valText}</text>`;
+      s += `<text x="${(barX + bw + 5).toFixed(1)}" y="${(cy + 4).toFixed(1)}" font-family="Inter,system-ui,sans-serif" font-size="9.5" style="fill:var(--texto-sec)">${valText}</text>`;
     });
     s += `</svg>`;
     return s;
@@ -43,14 +43,14 @@ liLang.addEventListener('click', function(){
     const slotW = (vw - padL - padR) / items.length;
     const barW = slotW * 0.52;
     let s = `<svg viewBox="0 0 ${vw} ${vh}" fill="none" xmlns="http://www.w3.org/2000/svg">`;
-    s += `<line x1="${padL}" y1="${vh - padB}" x2="${vw - padR}" y2="${vh - padB}" stroke="#d1d5db" stroke-width="1.5"/>`;
+    s += `<line x1="${padL}" y1="${vh - padB}" x2="${vw - padR}" y2="${vh - padB}" style="stroke:var(--eje)" stroke-width="1.5"/>`;
     items.forEach(function(d, i) {
       const cx = padL + slotW * i + slotW / 2;
       const bh = (d.value / maxVal) * chartH;
       const by = padT + chartH - bh;
-      s += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="#0f1b4c" opacity="0.82"/>`;
-      s += `<text x="${cx.toFixed(1)}" y="${(vh - padB + 14).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">${d.label}</text>`;
-      s += `<text x="${cx.toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#6b7280">${d.value}</text>`;
+      s += `<rect x="${(cx - barW / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" style="fill:var(--serie-1)"/>`;
+      s += `<text x="${cx.toFixed(1)}" y="${(vh - padB + 14).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" style="fill:var(--texto-muted)">${d.label}</text>`;
+      s += `<text x="${cx.toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" style="fill:var(--texto-sec)">${d.value}</text>`;
     });
     s += `</svg>`;
     return s;
@@ -71,15 +71,15 @@ liLang.addEventListener('click', function(){
       points.slice(1).map(function(p) { return 'L ' + tx(p.x).toFixed(1) + ',' + ty(p.y).toFixed(1); }).join(' ') +
       ' L ' + tx(last.x).toFixed(1) + ',' + (vh - padB) + ' L ' + tx(first.x).toFixed(1) + ',' + (vh - padB) + ' Z';
     let s = `<svg viewBox="0 0 ${vw} ${vh}" fill="none" xmlns="http://www.w3.org/2000/svg">`;
-    s += `<defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f1b4c" stop-opacity="0.18"/><stop offset="100%" stop-color="#0f1b4c" stop-opacity="0"/></linearGradient></defs>`;
-    s += `<line x1="${padL}" y1="${vh - padB}" x2="${vw - padR}" y2="${vh - padB}" stroke="#d1d5db" stroke-width="1.5"/>`;
+    s += `<defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" style="stop-color:var(--serie-1)" stop-opacity="0.18"/><stop offset="100%" style="stop-color:var(--serie-1)" stop-opacity="0"/></linearGradient></defs>`;
+    s += `<line x1="${padL}" y1="${vh - padB}" x2="${vw - padR}" y2="${vh - padB}" style="stroke:var(--eje)" stroke-width="1.5"/>`;
     s += `<path d="${area}" fill="url(#lg2)"/>`;
-    s += `<polyline points="${ptStr}" stroke="#0f1b4c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s += `<polyline points="${ptStr}" style="stroke:var(--serie-1)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
     points.forEach(function(p) {
-      s += `<circle cx="${tx(p.x).toFixed(1)}" cy="${ty(p.y).toFixed(1)}" r="3.5" fill="#0f1b4c"/>`;
+      s += `<circle cx="${tx(p.x).toFixed(1)}" cy="${ty(p.y).toFixed(1)}" r="3.5" style="fill:var(--serie-1)"/>`;
     });
     xLabels.forEach(function(xl) {
-      s += `<text x="${tx(xl.x).toFixed(1)}" y="${vh - padB + 14}" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#9ca3af">${xl.label}</text>`;
+      s += `<text x="${tx(xl.x).toFixed(1)}" y="${vh - padB + 14}" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="9" style="fill:var(--texto-muted)">${xl.label}</text>`;
     });
     s += `</svg>`;
     return s;
@@ -259,4 +259,20 @@ liLang.addEventListener('click', function(){
   }
 
   if (btnRandom) btnRandom.addEventListener('click', showFact);
+})();
+
+// Últimos proyectos: la presentación embebida se dibuja a 1200 × 675 y se achica entera
+// para entrar en su recuadro. En pantallas angostas usa su propio diseño de celular.
+(function () {
+    var marcos = document.querySelectorAll(".latest-frame");
+    if (!marcos.length || !window.ResizeObserver) return;
+    var obs = new ResizeObserver(function (entradas) {
+        entradas.forEach(function (e) {
+            var ancho = e.target.clientWidth;
+            var escalar = ancho >= 600;
+            e.target.classList.toggle("escalada", escalar);
+            e.target.style.setProperty("--escala", escalar ? ancho / 1200 : 1);
+        });
+    });
+    marcos.forEach(function (m) { obs.observe(m); });
 })();
