@@ -509,7 +509,8 @@ if (window.self !== window.top) document.documentElement.classList.add("embebida
     progreso.style.width = ((i + 1) / laminas.length) * 100 + "%";
     btnAnt.disabled = i === 0;
     btnSig.disabled = i === laminas.length - 1;
-    if (history.replaceState) history.replaceState(null, "", "#" + lamina.id);
+    // Embebida no toca la dirección: dentro de un iframe eso movía la página de afuera
+    if (history.replaceState && !document.documentElement.classList.contains("embebida")) history.replaceState(null, "", "#" + lamina.id);
   }
   var pendiente = false;
   carril.addEventListener("scroll", function () {
