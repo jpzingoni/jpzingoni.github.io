@@ -305,6 +305,11 @@ html.embebida .controles { right: var(--e5); bottom: var(--e5); }
 .volver:hover { border-color: var(--tinta); }
 .volver svg { width: 18px; height: 18px; }
 html.embebida .volver { display: none; }
+.cierre-demo { display: flex; justify-content: center; margin-top: var(--e7); }
+.boton-demo { display: inline-flex; align-items: center; gap: var(--e2); height: 44px; padding: 0 var(--e4) 0 var(--e5);
+  border-radius: 22px; background: var(--tinta); color: #fff; font: var(--t-base); font-weight: 600; text-decoration: none; }
+.boton-demo:hover { opacity: .88; }
+.boton-demo svg { width: 18px; height: 18px; }
 </style>
 </head>
 <body>
@@ -444,6 +449,7 @@ html.embebida .volver { display: none; }
       </div>
     </div>
   </div>
+  <div class="cierre-demo aparece"><a class="boton-demo" href="../../demo/entrenamiento/index.html" target="_top">Try the dashboard (demo)<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></a></div>
 </section>
 
 </main>

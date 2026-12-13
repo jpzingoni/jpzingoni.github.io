@@ -1,0 +1,205 @@
+(() => {
+  const Tablero = (window.Tablero ??= { secciones: {} });
+
+  const { aplicarEstiloGlobal, destruirTodos, GRUPOS } = Tablero.graficos;
+  const { escapar } = Tablero.componentes;
+  const { sumarDias, fechaLarga, ts } = Tablero.formato;
+  const S = Tablero.secciones;
+
+  const SECCIONES = {
+    inicio: S.inicio, calendario: S.calendario, resumen: S.resumen, carrera: S.carrera, padel: S.padel,
+    ciclismo: S.ciclismo, otras: S.otras, recuperacion: S.recuperacion, datos: S.datos,
+  };
+  const TITULOS = {
+    inicio: "Este mes", calendario: "Calendario", resumen: "Resumen", carrera: "Carrera", padel: "Pádel",
+    ciclismo: "Ciclismo", otras: "Otras actividades", recuperacion: "Recuperación", datos: "Datos",
+  };
+  const SIN_PERIODO = ["inicio", "calendario", "datos", "carrera", "padel", "ciclismo", "otras"];
+  const PERIODOS = { 4: "4 semanas", 12: "12 semanas", todo: "todo el historial" };
+
+  const estado = {
+    pestana: "inicio",
+    periodo: "12",
+    datos: null,
+    filtros: { bienestar: new Set(S.calendario.DIARIOS.map((d) => d.clave)) },
+  };
+
+function leerFiltros() {
+    try {
+      const f = JSON.parse(localStorage.getItem("filtros") ?? "null");
+      if (f?.bienestar) estado.filtros.bienestar = new Set(f.bienestar);
+    } catch {  }
+  }
+
+  function guardarFiltros() {
+    try {
+      localStorage.setItem("filtros", JSON.stringify({ bienestar: [...estado.filtros.bienestar] }));
+    } catch {  }
+  }
+
+  function armarFiltros() {
+    const check = (tipo, valor, texto) => `
+      <label class="check">
+        <input type="checkbox" data-tipo="${tipo}" value="${escapar(valor)}"${estado.filtros[tipo].has(valor) ? " checked" : ""}>
+        <span>${escapar(texto)}</span>
+      </label>`;
+    document.getElementById("filtro-bienestar").innerHTML = S.calendario.DIARIOS
+      .map((d) => check("bienestar", d.clave, d.nombre)).join("");
+    document.getElementById("filtros-lateral").addEventListener("change", (e) => {
+      const c = e.target;
+      if (!c.dataset.tipo) return;
+      const conjunto = estado.filtros[c.dataset.tipo];
+      if (c.checked) conjunto.add(c.value); else conjunto.delete(c.value);
+      guardarFiltros();
+      dibujar();
+    });
+  }
+
+function contexto() {
+    const { meta, actividades, semanas, bienestar } = estado.datos;
+    const hasta = meta.hasta;
+    let desde = meta.desde;
+    let anterior = null;
+    const periodo = SIN_PERIODO.includes(estado.pestana) ? "todo" : estado.periodo;
+    if (periodo !== "todo") {
+      const dias = Number(periodo) * 7;
+      desde = sumarDias(hasta, -(dias - 1));
+      if (desde < meta.desde) desde = meta.desde;
+      else anterior = { desde: sumarDias(desde, -dias), hasta: sumarDias(desde, -1) };
+    }
+    const enRango = (f, r = { desde, hasta }) => f >= r.desde && f <= r.hasta;
+    const visible = () => true;
+    return {
+      meta, desde, hasta, anterior, enRango, visible,
+      filtros: estado.filtros,
+      gruposVisibles: new Set(GRUPOS),
+      etiquetaPeriodo: PERIODOS[periodo],
+      actividades: actividades.filter((a) => enRango(a.fecha) && visible(a)),
+      actividadesAnteriores: anterior ? actividades.filter((a) => enRango(a.fecha, anterior) && visible(a)) : null,
+      bienestar: bienestar.filter((d) => enRango(d.fecha)),
+      semanas: semanas.filter((s) => sumarDias(s.inicio, 6) >= desde && s.inicio <= hasta),
+      todo: estado.datos,
+    };
+  }
+
+  function dibujar() {
+    destruirTodos();
+    aplicarEstiloGlobal();
+    const ctx = contexto();
+    document.getElementById("filtro-rango").textContent = `${fechaLarga(ctx.desde)} → ${fechaLarga(ctx.hasta)}`;
+    const aviso = document.getElementById("error-render");
+    aviso.hidden = true;
+    try {
+      SECCIONES[estado.pestana].render(ctx);
+    } catch (e) {
+      console.error(e);
+      mostrarError(e.message);
+    }
+  }
+
+  const CON_MODO = ["carrera", "padel", "ciclismo", "otras"];
+  function leerModos() {
+    try { return JSON.parse(localStorage.getItem("modos-vista") ?? "{}") ?? {}; } catch { return {}; }
+  }
+  const modos = leerModos();
+  function aplicarModo(nombre) {
+    const panel = document.getElementById(`panel-${nombre}`);
+    if (!panel || !CON_MODO.includes(nombre)) return;
+    const modo = modos[nombre] === "graficos" ? "graficos" : "resumen";
+    panel.dataset.modo = modo;
+    for (const b of panel.querySelectorAll("[data-modo]")) b.setAttribute("aria-pressed", String(b.dataset.modo === modo));
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".modo-vista [data-modo]");
+    if (!b) return;
+    modos[estado.pestana] = b.dataset.modo;
+    try { localStorage.setItem("modos-vista", JSON.stringify(modos)); } catch {  }
+    aplicarModo(estado.pestana);
+    dibujar();
+  });
+
+  const OCULTAS = ["resumen", "otras"];
+
+  function mostrarPestana(nombre) {
+    if (!SECCIONES[nombre] || OCULTAS.includes(nombre)) nombre = "inicio";
+    estado.pestana = nombre;
+    document.body.dataset.vista = nombre;
+    for (const b of document.querySelectorAll("[data-pestana]")) {
+      if (b.dataset.pestana === nombre) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    }
+    for (const s of document.querySelectorAll(".seccion")) s.hidden = s.id !== `panel-${nombre}`;
+    aplicarModo(nombre);
+    document.getElementById("titulo-vista").textContent = TITULOS[nombre];
+    document.getElementById("filtro").hidden = SIN_PERIODO.includes(nombre);
+    document.getElementById("filtros-lateral").hidden = nombre !== "calendario";
+    cerrarMenu();
+    scrollTo(0, 0);
+    dibujar();
+  }
+
+  function marcarPeriodo() {
+    for (const b of document.querySelectorAll("[data-periodo]")) {
+      b.setAttribute("aria-pressed", String(b.dataset.periodo === estado.periodo));
+    }
+  }
+
+  function mostrarError(mensaje) {
+    const aviso = document.getElementById("error-render");
+    aviso.textContent = `Hubo un error al dibujar esta vista: ${mensaje}`;
+    aviso.hidden = false;
+  }
+
+  const BASE = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "");
+  addEventListener("error", (e) => {
+    if (e.filename && e.filename.startsWith(BASE)) mostrarError(e.message);
+    else console.warn("Error ajeno al tablero (extensión del navegador?):", e.message, e.filename || "(sin archivo)");
+  });
+
+function abrirMenu() {
+    document.getElementById("lateral").classList.add("abierta");
+    document.getElementById("fondo-lateral").classList.add("visible");
+    document.getElementById("boton-menu").setAttribute("aria-expanded", "true");
+  }
+  function cerrarMenu() {
+    document.getElementById("lateral").classList.remove("abierta");
+    document.getElementById("fondo-lateral").classList.remove("visible");
+    document.getElementById("boton-menu").setAttribute("aria-expanded", "false");
+  }
+
+  function iniciar() {
+    if (!window.DATOS_TABLERO) {
+      const aviso = document.getElementById("actualizado");
+      aviso.textContent = "No se encontraron los datos. Corré: python scripts/generar_datos_app.py";
+      aviso.hidden = false;
+      return;
+    }
+    estado.datos = window.DATOS_TABLERO;
+    estado.datos.minutos = window.MINUTOS_TABLERO ?? {};
+    const { meta } = estado.datos;
+
+    const semanasHistorial = (ts(meta.hasta) - ts(meta.desde)) / (7 * 86400000);
+    if (semanasHistorial < 12) estado.periodo = "4";
+
+    leerFiltros();
+    armarFiltros();
+
+    document.querySelectorAll("[data-pestana]").forEach((b) =>
+      b.addEventListener("click", () => {
+        if (location.hash.slice(1) === b.dataset.pestana) cerrarMenu();
+        else location.hash = b.dataset.pestana;
+      }));
+    document.querySelectorAll("[data-periodo]").forEach((b) =>
+      b.addEventListener("click", () => { estado.periodo = b.dataset.periodo; marcarPeriodo(); dibujar(); }));
+    addEventListener("hashchange", () => mostrarPestana(location.hash.slice(1)));
+
+    document.getElementById("boton-menu").addEventListener("click", abrirMenu);
+    document.getElementById("fondo-lateral").addEventListener("click", cerrarMenu);
+    addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
+
+    marcarPeriodo();
+    mostrarPestana(location.hash.slice(1));
+  }
+
+  iniciar();
+})();

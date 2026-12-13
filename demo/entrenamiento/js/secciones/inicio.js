@@ -1,0 +1,217 @@
+(() => {
+  const Tablero = (window.Tablero ??= { secciones: {} });
+
+  const { escapar } = Tablero.componentes;
+  const { GRUPOS, VAR_GRUPO, grupoDe, grafico, sinDatos, colores, ejeY, estiloBarra, tipografia, conAlfa } = Tablero.graficos;
+  const { numero, duracion, suma, promedio, sumarDias, lunesDe, fechaLarga,
+    MESES_LARGOS, hoyLocal, sumarMes, ultimoDiaMes, nombreMes } = Tablero.formato;
+
+  const estado = { mes: null, ctx: null, enlazado: false };
+  const DIAS = ["L", "M", "X", "J", "V", "S", "D"];
+
+  const kmDe = (m, grupo) => suma(m.actividades.filter((a) => grupoDe(a) === grupo), (a) => a.distancia_m) / 1000;
+  const OBJETIVOS = [
+    { nombre: "Correr", meta: 50, unidad: "km", decimales: 1, color: VAR_GRUPO.Carrera, valor: (m) => kmDe(m, "Carrera") },
+    { nombre: "Ciclismo", meta: 100, unidad: "km", decimales: 1, color: VAR_GRUPO.Ciclismo, valor: (m) => kmDe(m, "Ciclismo") },
+    { nombre: "Pasos", meta: 300000, unidad: "pasos", decimales: 0, color: "var(--serie-diaria)", valor: (m) => m.pasosTotal ?? 0 },
+    { nombre: "Pádel", meta: 2, unidad: "sesiones", decimales: 0, color: VAR_GRUPO["Pádel"],
+      valor: (m) => m.actividades.filter((a) => grupoDe(a) === "Pádel").length },
+  ];
+
+  function render(ctx) {
+    estado.ctx = ctx;
+    estado.limites = { min: ctx.meta.desde.slice(0, 7), max: hoyLocal().slice(0, 7) };
+    if (!estado.mes) estado.mes = estado.limites.max;
+    if (!estado.enlazado) {
+      estado.enlazado = true;
+      document.getElementById("inicio-anterior").onclick = () => { estado.mes = sumarMes(estado.mes, -1); dibujar(); };
+      document.getElementById("inicio-siguiente").onclick = () => { estado.mes = sumarMes(estado.mes, 1); dibujar(); };
+    }
+    dibujar();
+  }
+
+  function rangoMes(mes, ultimoDato) {
+    const desde = `${mes}-01`;
+    const fin = ultimoDiaMes(mes);
+    return { desde, hasta: fin < ultimoDato ? fin : ultimoDato, fin };
+  }
+
+  function resumenMes(ctx, mes) {
+    const r = rangoMes(mes, ctx.meta.hasta);
+    const enMes = (f) => f >= r.desde && f <= r.hasta;
+    const dias = ctx.todo.bienestar.filter((d) => enMes(d.fecha));
+    const transcurridos = Math.round((Date.parse(r.hasta) - Date.parse(r.desde)) / 86400000) + 1;
+    return {
+      ...r, transcurridos,
+      pasosTotal: suma(dias, (d) => d.pasos),
+      pasosProm: promedio(dias, (d) => d.pasos),
+      actividades: ctx.todo.actividades.filter((a) => enMes(a.fecha) && ctx.visible(a)),
+    };
+  }
+
+  function dibujar() {
+    const ctx = estado.ctx;
+    const { mes, limites } = estado;
+    const m = resumenMes(ctx, mes);
+
+    document.getElementById("inicio-mes").textContent = nombreMes(mes);
+    document.getElementById("inicio-cal-titulo").textContent = MESES_LARGOS[Number(mes.slice(5, 7)) - 1];
+    document.getElementById("inicio-rango").textContent = m.hasta < m.desde
+      ? "Todavía no hay datos de este mes"
+      : `Del ${fechaLarga(m.desde)} al ${fechaLarga(m.hasta)} · ${m.transcurridos} ${m.transcurridos === 1 ? "día" : "días"}`;
+    document.getElementById("inicio-anterior").disabled = mes <= limites.min;
+    document.getElementById("inicio-siguiente").disabled = mes >= limites.max;
+
+    renderActividades(m);
+    renderObjetivos(m);
+    renderMiniCalendario(ctx, m);
+    renderDiario(ctx, m);
+  }
+
+  function renderActividades(m) {
+    const acts = m.actividades;
+    const fila = (lista) => ({ n: lista.length, s: suma(lista, (a) => a.duracion_s), km: suma(lista, (a) => a.distancia_m) / 1000 });
+    const porGrupo = GRUPOS.map((g) => ({ g, ...fila(acts.filter((a) => grupoDe(a) === g)) })).filter((x) => x.n);
+    const total = fila(acts);
+    const km = (x) => (x >= 0.1 ? numero(x, 1) : "—");
+    document.getElementById("inicio-actividades").innerHTML = porGrupo.length ? `
+      <table class="tabla act-tabla">
+        <thead><tr><th>Deporte</th><th class="num">Tiempo</th><th class="num">Km</th><th class="num">Sesiones</th></tr></thead>
+        <tbody>${porGrupo.map((x) => `
+          <tr>
+            <td><span class="muestra" style="background:${VAR_GRUPO[x.g]}"></span>${escapar(x.g)}</td>
+            <td class="num">${duracion(x.s)}</td><td class="num">${km(x.km)}</td><td class="num">${x.n}</td>
+          </tr>`).join("")}
+        </tbody>
+        <tfoot><tr><td>Total</td><td class="num">${duracion(total.s)}</td><td class="num">${km(total.km)}</td><td class="num">${total.n}</td></tr></tfoot>
+      </table>` : '<p class="texto-sec">Todavía no hay actividades este mes.</p>';
+  }
+
+  function renderObjetivos(m) {
+    document.getElementById("inicio-objetivos").innerHTML = OBJETIVOS.map((o) => {
+      const hecho = o.valor(m);
+      const pct = Math.round((hecho / o.meta) * 100);
+      const cumplido = hecho >= o.meta;
+      return `
+        <li class="objetivo${cumplido ? " cumplido" : ""}">
+          <div class="objetivo-cab">
+            <span class="objetivo-nombre"><i style="background:${o.color}"></i>${escapar(o.nombre)}</span>
+            <span class="objetivo-det num">${numero(hecho, hecho % 1 ? o.decimales : 0)} de ${numero(o.meta)} ${o.unidad}</span>
+            <span class="objetivo-pct num">${cumplido ? "✓ " : ""}${pct} %</span>
+          </div>
+          <div class="objetivo-barra" role="progressbar" aria-label="${escapar(o.nombre)}" aria-valuemin="0"
+               aria-valuemax="${o.meta}" aria-valuenow="${Math.round(hecho)}">
+            <span style="width:${Math.min(pct, 100)}%;background:${cumplido ? "var(--dia-ganado)" : o.color}"></span>
+          </div>
+        </li>`;
+    }).join("");
+  }
+
+  function renderMiniCalendario(ctx, m) {
+    const actPorDia = new Map();
+    for (const a of m.actividades) {
+      if (!actPorDia.has(a.fecha)) actPorDia.set(a.fecha, []);
+      actPorDia.get(a.fecha).push(a);
+    }
+    const hoy = hoyLocal();
+    const celdas = DIAS.map((d) => `<span class="mini-nombre">${d}</span>`);
+    for (let f = lunesDe(m.desde); f <= m.fin; f = sumarDias(f, 1)) {
+      if (f < m.desde) { celdas.push('<span class="mini-dia fuera"></span>'); continue; }
+      const acts = actPorDia.get(f) ?? [];
+      const futuro = f > m.hasta;
+      const activo = !futuro && acts.length > 0;
+      const clases = ["mini-dia", activo && "activo", futuro && "futuro", f === hoy && "hoy"].filter(Boolean).join(" ");
+      const detalle = acts.map((a) => `${a.categoria}${a.subtipo ? ` · ${a.subtipo}` : ""} (${duracion(a.duracion_s)})`).join(", ");
+      const titulo = `${fechaLarga(f)}: ${futuro ? "sin datos todavía" : detalle || "sin actividad"}`;
+      const puntos = [...new Set(acts.map(grupoDe))].map((g) => `<i style="background:${VAR_GRUPO[g]}"></i>`).join("");
+      celdas.push(`<span class="${clases}" title="${escapar(titulo)}" aria-label="${escapar(titulo)}">
+        <b>${Number(f.slice(8, 10))}</b>${puntos ? `<span class="mini-puntos">${puntos}</span>` : ""}</span>`);
+    }
+    const cal = document.getElementById("inicio-mini-cal");
+    cal.innerHTML = celdas.join("");
+    const semanas = Math.ceil((celdas.length - DIAS.length) / 7);
+    cal.style.gridTemplateRows = `auto repeat(${semanas}, minmax(0, 1fr))`;
+  }
+
+  const PASOS = {
+    etiqueta: "Pasos", clave: "pasos", promedio: (m) => m.pasosProm,
+    eje: (v) => (v >= 1000 ? `${numero(v / 1000)} mil` : v),
+    valor: (v) => `${numero(v)} pasos`,
+    prom: (v) => numero(v),
+  };
+
+  function renderDiario(ctx, m) {
+    const met = PASOS;
+    const porDia = new Map(ctx.todo.bienestar.map((d) => [d.fecha, d[met.clave]]));
+    const dias = [];
+    for (let f = m.desde; f <= m.fin; f = sumarDias(f, 1)) dias.push(f);
+    const valores = dias.map((f) => (f <= m.hasta ? porDia.get(f) ?? null : null));
+    if (!valores.some((v) => v != null)) {
+      return sinDatos("g-inicio-pasos", `Sin datos de ${met.etiqueta.toLowerCase()} este mes`);
+    }
+    const c = colores();
+    const ultimo = valores.reduce((u, v, i) => (v != null ? i : u), -1);
+    const colorBarras = valores.map((_, i) => (i === ultimo ? c.diario : conAlfa(c.diario, 0.6)));
+    grafico("g-inicio-pasos", {
+      type: "bar",
+      data: {
+        labels: dias.map((f) => Number(f.slice(8, 10))),
+        datasets: [
+          { type: "bar", label: met.etiqueta, data: valores, ...estiloBarra(colorBarras), order: 1 },
+          { type: "line", label: "Promedio", data: dias.map((f) => (f <= m.hasta ? met.promedio(m) : null)),
+            borderColor: c.texto, borderWidth: 1.5, borderDash: [4, 4], pointRadius: 0, pointHitRadius: 0, order: 0 },
+        ],
+      },
+      plugins: [ETIQUETA_PROMEDIO],
+      options: {
+        interaction: { mode: "index", intersect: false },
+        scales: {
+          x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, autoSkipPadding: 6 } },
+          y: ejeY({ beginAtZero: true, ticks: { maxTicksLimit: 4, callback: met.eje } }),
+        },
+        plugins: {
+          legend: { display: false },
+          etiquetaPromedio: { texto: `prom. ${met.prom(met.promedio(m))}`, fondo: c.texto, color: c.superficie },
+          tooltip: {
+            filter: (i) => i.parsed.y != null && i.datasetIndex === 0,
+            callbacks: {
+              title: (i) => (i.length ? fechaLarga(dias[i[0].dataIndex]) : ""),
+              label: (i) => ` ${i.dataset.label}: ${met.valor(i.parsed.y)}`,
+            },
+          },
+        },
+      },
+    });
+  }
+
+  const ETIQUETA_PROMEDIO = {
+    id: "etiquetaPromedio",
+    afterDatasetsDraw(chart) {
+      const op = chart.options.plugins.etiquetaPromedio;
+      const meta = chart.getDatasetMeta(1);
+      if (!op || !meta?.data.length) return;
+      const pts = meta.data.filter((p, i) => chart.data.datasets[1].data[i] != null);
+      const fin = pts.at(-1);
+      if (!fin) return;
+      const t = tipografia();
+      const { ctx } = chart;
+      ctx.save();
+      ctx.font = t.chico.canvas;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      const PX = 6, ALTO = t.chico.size + 6;
+      const ancho = ctx.measureText(op.texto).width + 2 * PX;
+      const x = Math.min(fin.x + 6, chart.chartArea.right - ancho);
+      const y = fin.y - ALTO / 2 - 4;
+      ctx.fillStyle = op.fondo;
+      ctx.beginPath();
+      ctx.roundRect(x, y - ALTO / 2, ancho, ALTO, ALTO / 2);
+      ctx.fill();
+      ctx.fillStyle = op.color;
+      ctx.fillText(op.texto, x + PX, y);
+      ctx.restore();
+    },
+  };
+
+  Tablero.secciones.inicio = { render };
+})();
