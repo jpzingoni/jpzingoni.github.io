@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodolfo Stock Picks 2026 · Resumen del año</title>
+<meta name="description" content="El resumen del juego: 7 acciones, 4 jugadores y 239 ruedas de bolsa.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rodolfo Stock Picks 2026 · Tu año en la bolsa">
+<meta property="og:description" content="El resumen del juego: 7 acciones, 4 jugadores y 239 ruedas de bolsa.">
+<meta property="og:image" content="https://jpzingoni.com/presentaciones/rodolfo-stocks-2026/imagenes/vista_previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:url" content="https://jpzingoni.com/presentaciones/rodolfo-stocks-2026/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagenes/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --tinta: #17122B;
+  --tinta-2: #241C42;
+  --crema: #FBF6EC;
+  --suave: #CFC7E3;
+  --apagado: #9A91B5;
+  --oro: #F5B83D;
+  --sube: #4ADE9B;
+  --baja: #FF7A6B;
+  --linea: #3A3060;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  background: var(--tinta);
+  color: var(--crema);
+  font-family: 'DM Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+section.fondo-2 { background: var(--tinta-2); }
+section.fondo-oro { background: var(--oro); color: var(--tinta); }
+
+.eyebrow { font: 700 28px/1.2 'DM Sans', Arial, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro); margin: 0 0 28px; }
+.fondo-oro .eyebrow { color: var(--tinta); }
+h1 { font-family: 'Bricolage Grotesque', Georgia, serif; font-weight: 800; font-size: 160px; line-height: 0.95; letter-spacing: -0.02em; margin: 0; }
+h2 { font-family: 'Bricolage Grotesque', Georgia, serif; font-weight: 800; font-size: 72px; line-height: 1.05; letter-spacing: -0.01em; margin: 0; }
+.gigante { font-family: 'Bricolage Grotesque', Georgia, serif; font-weight: 800; font-size: 220px; line-height: 0.95; letter-spacing: -0.03em; margin: 0; }
+.grande { font-family: 'Bricolage Grotesque', Georgia, serif; font-weight: 800; font-size: 120px; line-height: 1; letter-spacing: -0.02em; margin: 0; }
+.texto { font-size: 44px; line-height: 1.3; color: var(--suave); margin: 0; }
+.texto b { color: var(--crema); }
+.fondo-oro .texto { color: #3B2F14; }
+.fondo-oro .texto b { color: var(--tinta); }
+.chico { font-size: 28px; line-height: 1.35; color: var(--apagado); margin: 0; }
+.fondo-oro .chico { color: #4A3B17; }
+.sube { color: var(--sube); }
+.baja { color: var(--baja); }
+.oro { color: var(--oro); }
+
+.entra { animation: entra 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.d1 { animation-delay: 0.15s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.45s; }
+.d4 { animation-delay: 0.6s; }
+@keyframes entra { from { opacity: 0; transform: translateY(40px); } }
+.aparece { animation: aparece 0.8s ease-out both; }
+@keyframes aparece { from { opacity: 0; transform: scale(0.9); } }
+
+.portada { justify-content: space-between; }
+.portada .logo { width: 534px; height: 240px; object-fit: contain; }
+.portada .pie-portada { display: flex; flex-direction: column; gap: 24px; width: 1150px; }
+.burbuja { position: absolute; border-radius: 50%; }
+
+.stats { display: flex; gap: 32px; margin-top: 64px; }
+.stat { flex: 1; background: var(--tinta-2); border-radius: 28px; padding: 40px 48px; box-sizing: border-box; }
+.stat .grande { color: var(--oro); }
+.stat p.chico { margin-top: 12px; font-size: 32px; color: var(--suave); }
+.equipos { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; }
+.equipo { font-size: 28px; line-height: 1; color: var(--crema); background: var(--linea); border-radius: 999px; padding: 16px 28px; margin: 0; }
+.equipo b { color: var(--oro); }
+
+.ranking { display: flex; flex-direction: column; gap: 14px; margin-top: 48px; }
+.fila { display: flex; align-items: center; height: 74px; }
+.fila .tk { width: 170px; font: 800 44px/1 'Bricolage Grotesque', Georgia, serif; margin: 0; }
+.fila .dueno { width: 170px; font-size: 28px; color: var(--apagado); margin: 0; }
+.zona { position: relative; width: 1080px; height: 74px; }
+.zona .cero { position: absolute; left: 301px; top: -7px; width: 3px; height: 88px; background: var(--apagado); }
+.zona .barra { position: absolute; top: 10px; height: 54px; border-radius: 8px; }
+.barra.b-sube { background: var(--sube); }
+.barra.b-baja { background: var(--baja); }
+.fila .valor { width: 244px; text-align: right; font: 800 44px/1 'Bricolage Grotesque', Georgia, serif; margin: 0; }
+
+.dos-col { display: flex; align-items: center; gap: 96px; flex: 1; }
+.dos-col .col-texto { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.ilustracion { height: 360px; width: auto; object-fit: contain; }
+.meses { display: flex; gap: 12px; }
+.mes { flex: 1; border-radius: 16px; padding: 18px 0; text-align: center; background: var(--tinta-2); }
+.mes p { margin: 0; }
+.mes .m { font-size: 24px; color: var(--apagado); text-transform: uppercase; letter-spacing: 0.08em; }
+.mes .t { font: 800 30px/1.2 'Bricolage Grotesque', Georgia, serif; color: var(--crema); }
+.mes.destacado { background: var(--oro); }
+.mes.destacado .m, .mes.destacado .t { color: var(--tinta); }
+
+.camino { display: flex; align-items: stretch; gap: 24px; margin-top: 56px; }
+.paso { flex: 1; background: var(--tinta-2); border-radius: 28px; padding: 40px 44px; display: flex; flex-direction: column; gap: 12px; }
+.paso p { margin: 0; }
+.paso .grande { font-size: 96px; }
+.fondo-2 .stat, .fondo-2 .paso, .fondo-2 .tarjeta-dia, .fondo-2 .mes:not(.destacado) { background: var(--tinta); }
+.flecha { align-self: center; font: 800 72px/1 'Bricolage Grotesque', Georgia, serif; color: var(--apagado); margin: 0; }
+
+.duelo { display: flex; gap: 40px; margin-top: 56px; flex: 1; }
+.tarjeta-dia { flex: 1; border-radius: 32px; padding: 56px 64px; display: flex; flex-direction: column; justify-content: center; gap: 16px; background: var(--tinta-2); }
+.tarjeta-dia p { margin: 0; }
+.tarjeta-dia .quien { font-size: 44px; line-height: 1.2; color: var(--crema); }
+
+.tabla { width: 100%; border-collapse: collapse; margin-top: 48px; }
+.tabla th { font-size: 24px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--apagado); text-align: left; padding: 0 0 20px; border-bottom: 2px solid var(--linea); }
+.tabla td { font-size: 36px; color: var(--suave); padding: 26px 0; border-bottom: 2px solid var(--linea); }
+.tabla .num { text-align: right; }
+.tabla td.nombre { font: 800 48px/1 'Bricolage Grotesque', Georgia, serif; color: var(--crema); }
+.tabla td.pct { font: 800 48px/1 'Bricolage Grotesque', Georgia, serif; }
+.tabla td.acc { font-size: 28px; color: var(--apagado); }
+
+.grafico { position: relative; width: 1664px; height: 480px; margin-top: 40px; }
+.grafico svg { position: absolute; left: 0; top: 0; }
+.grafico p { position: absolute; margin: 0; white-space: nowrap; }
+.grafico .etq { font-size: 28px; line-height: 1.2; color: var(--crema); }
+.grafico .etq b { color: var(--oro); }
+.grafico .mes-eje { font-size: 24px; color: var(--apagado); top: 452px; }
+.grafico .ref { font-size: 24px; color: var(--apagado); }
+.trazo { stroke-dasharray: 1000; stroke-dashoffset: 0; animation: dibuja 1.8s ease-out 0.3s both; }
+@keyframes dibuja { from { stroke-dashoffset: 1000; } }
+
+.versus { display: flex; gap: 40px; margin: 56px 0; }
+.lado { flex: 1; border-radius: 32px; padding: 44px 56px; background: rgba(23, 18, 43, 0.1); }
+.lado p { margin: 0; }
+.lado .grande { color: var(--tinta); }
+.lado.gana { background: var(--tinta); }
+.lado.gana .grande, .lado.gana .chico { color: var(--oro); }
+.lado .quien { font-size: 36px; font-weight: 700; color: var(--tinta); margin-bottom: 12px; }
+.lado.gana .quien { color: var(--crema); }
+
+.cierre-col { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 36px; }
+.cierre-col .logo { width: 445px; height: 200px; object-fit: contain; }
+
+html, body { margin: 0; height: 100%; background: var(--tinta); overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+.marco { position: fixed; inset: 0; overflow: hidden; }
+.escenario { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.escenario > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: none; }
+.escenario > section.activa { display: flex; }
+.escenario aside { display: none; }
+.progreso { position: fixed; left: 0; top: 0; height: 4px; width: 0; background: var(--oro); z-index: 5; transition: width .3s ease; }
+.controles { position: fixed; right: 20px; bottom: 18px; z-index: 5; display: flex; align-items: center; gap: 10px;
+  font: 600 14px/1 'DM Sans', Arial, sans-serif; color: var(--suave); }
+.controles button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--linea); background: rgba(36, 28, 66, .85);
+  color: var(--crema); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.controles button:hover:not(:disabled) { border-color: var(--oro); }
+.controles button:disabled { opacity: .35; cursor: default; }
+.controles svg { width: 18px; height: 18px; }
+.contador { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
+.girar { display: none; }
+@media (orientation: portrait) and (max-width: 900px) {
+  .girar { display: flex; position: fixed; left: 50%; bottom: calc(50% + 34vw); transform: translateX(-50%); z-index: 5; align-items: center; gap: 10px;
+    padding: 10px 16px; border-radius: 999px; background: var(--tinta-2); border: 1px solid var(--linea); color: var(--crema);
+    font: 600 14px/1.2 'DM Sans', Arial, sans-serif; white-space: nowrap; }
+  .girar svg { width: 20px; height: 20px; color: var(--oro); flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .entra, .aparece, .trazo { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+<main class="marco">
+<div class="escenario" id="escenario">
+<section id="cover" class="portada" data-transition="fade">
+<div class="burbuja aparece" style="left:1340px;top:520px;width:860px;height:860px;background:#F5B83D;"></div>
+<div class="burbuja aparece d2" style="left:1560px;top:110px;width:300px;height:300px;background:#4ADE9B;"></div>
+<img class="logo entra" src="imagenes/logo.png" alt="Logo de Rodolfo Stock Picks 2026">
+<div class="pie-portada">
+<p class="eyebrow entra d1">Rodolfo Stock Picks 2026</p>
+<h1 class="entra d2">Tu año en la bolsa</h1>
+<p class="texto entra d3">El resumen del juego: 7 acciones, 4 jugadores y 239 ruedas de bolsa.</p>
+<p class="chico entra d4">Datos al cierre del 16 de diciembre de 2026.</p>
+</div>
+<aside>Portada. Los datos llegan al 16 de diciembre: al año todavía le quedan un par de semanas.</aside>
+</section>
+
+<section id="juego" class="fondo-2" style="justify-content:center;">
+<p class="eyebrow entra">Así arrancó</p>
+<h2 class="entra d1">El 2 de enero pusimos US$&nbsp;100 en cada acción</h2>
+<div class="stats">
+<div class="stat entra d2"><p class="grande">7</p><p class="chico">acciones elegidas</p></div>
+<div class="stat entra d3"><p class="grande">4</p><p class="chico">jugadores</p></div>
+<div class="stat entra d4"><p class="grande">239</p><p class="chico">ruedas de bolsa hasta el 16 de diciembre</p></div>
+</div>
+<div class="equipos entra d4">
+<p class="equipo"><b>Panci</b> · MU, QCOM, URA y ORCL</p>
+<p class="equipo"><b>Choco</b> · EWZ</p>
+<p class="equipo"><b>Chipi</b> · ALAB</p>
+<p class="equipo"><b>Juka</b> · RDDT</p>
+</div>
+<aside>Las reglas: US$ 100 por acción al cierre del 2 de enero de 2026. Panci eligió cuatro; el resto, una cada uno.</aside>
+</section>
+
+<section id="podio" data-transition="fade">
+<p class="eyebrow entra">El ranking del año</p>
+<h2 class="entra d1">Cómo terminó cada acción</h2>
+<div class="ranking">
+<div class="fila entra d1"><p class="tk">MU</p><p class="dueno">Panci</p><div class="zona"><div class="cero"></div><div class="barra b-sube" style="left:304px;width:776px;"></div></div><p class="valor sube">+154,3&nbsp;%</p></div>
+<div class="fila entra d2"><p class="tk">ALAB</p><p class="dueno">Chipi</p><div class="zona"><div class="cero"></div><div class="barra b-sube" style="left:304px;width:78px;"></div></div><p class="valor sube">+15,5&nbsp;%</p></div>
+<div class="fila entra d2"><p class="tk">QCOM</p><p class="dueno">Panci</p><div class="zona"><div class="cero"></div><div class="barra b-baja" style="left:258px;width:43px;"></div></div><p class="valor baja">−8,5&nbsp;%</p></div>
+<div class="fila entra d3"><p class="tk">EWZ</p><p class="dueno">Choco</p><div class="zona"><div class="cero"></div><div class="barra b-baja" style="left:248px;width:53px;"></div></div><p class="valor baja">−10,6&nbsp;%</p></div>
+<div class="fila entra d3"><p class="tk">URA</p><p class="dueno">Panci</p><div class="zona"><div class="cero"></div><div class="barra b-baja" style="left:111px;width:190px;"></div></div><p class="valor baja">−37,8&nbsp;%</p></div>
+<div class="fila entra d4"><p class="tk">ORCL</p><p class="dueno">Panci</p><div class="zona"><div class="cero"></div><div class="barra b-baja" style="left:89px;width:212px;"></div></div><p class="valor baja">−42,2&nbsp;%</p></div>
+<div class="fila entra d4"><p class="tk">RDDT</p><p class="dueno">Juka</p><div class="zona"><div class="cero"></div><div class="barra b-baja" style="left:1px;width:300px;"></div></div><p class="valor baja">−59,6&nbsp;%</p></div>
+</div>
+<aside>Variación desde el cierre del 2 de enero hasta el 16 de diciembre. Solo dos de las siete terminan arriba.</aside>
+</section>
+
+<section id="campeon" class="fondo-2" style="justify-content:center;">
+<p class="eyebrow entra">La acción del año</p>
+<p class="gigante sube aparece d1">+154&nbsp;%</p>
+<h2 class="entra d2" style="margin-top:32px;">Micron (MU), la elección de Panci</h2>
+<p class="texto entra d3" style="margin-top:40px;width:1400px;">Los US$&nbsp;100 del 2 de enero hoy valen <b>US$&nbsp;254</b>. En su mejor momento, el 25 de junio, llegaron a valer <b>US$&nbsp;385</b>: casi cuatro veces lo invertido.</p>
+<aside>Micron cerró en US$ 801,79 contra US$ 315,29 del 2 de enero (+154,3 %). Su pico fue el 25 de junio, con +284,9 %.</aside>
+</section>
+
+<section id="capitan">
+<div class="dos-col">
+<img class="ilustracion aparece" src="imagenes/capitan.png" alt="Rodolfo vestido de capitán, al timón de un barco" width="339" height="360">
+<div class="col-texto">
+<p class="eyebrow entra d1" style="margin:0;">Capitán del mes</p>
+<p class="grande sube entra d2">11 de 12 meses</p>
+<p class="texto entra d3">el Capitán fue <b>Micron (MU)</b>, de Panci. El único que le sacó un mes fue <b>EWZ</b>, de Choco, en marzo.</p>
+<p class="chico entra d4">Capitán: la acción que mejor venía en el año al cierre de cada mes. Diciembre sigue en curso.</p>
+</div>
+</div>
+<div class="meses entra d4">
+<div class="mes"><p class="m">Ene</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Feb</p><p class="t">MU</p></div>
+<div class="mes destacado"><p class="m">Mar</p><p class="t">EWZ</p></div>
+<div class="mes"><p class="m">Abr</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">May</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Jun</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Jul</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Ago</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Sep</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Oct</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Nov</p><p class="t">MU</p></div>
+<div class="mes"><p class="m">Dic</p><p class="t">MU</p></div>
+</div>
+<aside>En marzo EWZ cerró el mes con +19,2 % en el año, por encima de MU. Es la misma regla del tablero: la variación desde el 2 de enero al último día de bolsa del mes.</aside>
+</section>
+
+<section id="ancla" class="fondo-2">
+<div class="dos-col">
+<div class="col-texto">
+<p class="eyebrow entra" style="margin:0;">Ancla del mes</p>
+<p class="grande baja entra d1">12 de 12 meses</p>
+<p class="texto entra d2">el Ancla fue <b>Reddit (RDDT)</b>, de Juka. Todos los meses, sin excepción.</p>
+<p class="texto entra d3">Los US$&nbsp;100 de enero hoy valen <b>US$&nbsp;40</b>. Tocó fondo el 20 de noviembre, con <b>−64,7&nbsp;%</b>.</p>
+</div>
+<img class="ilustracion aparece d2" src="imagenes/ancla.png" alt="Rodolfo abrazado a un ancla" width="405" height="360">
+</div>
+<aside>Ancla: la acción que peor venía en el año al cierre de cada mes. Reddit cerró en US$ 97,84 contra US$ 241,89 del 2 de enero (−59,6 %).</aside>
+</section>
+
+<section id="montana">
+<p class="eyebrow entra">La montaña rusa</p>
+<h2 class="entra d1">Astera Labs (ALAB), de Chipi</h2>
+<div class="camino">
+<div class="paso entra d2"><p class="chico">30 de marzo · el piso</p><p class="grande baja">−44&nbsp;%</p><p class="chico">US$&nbsp;100 → US$&nbsp;56</p></div>
+<p class="flecha entra d2">→</p>
+<div class="paso entra d3"><p class="chico">30 de junio · el pico</p><p class="grande sube">+169&nbsp;%</p><p class="chico">US$&nbsp;100 → US$&nbsp;269</p></div>
+<p class="flecha entra d3">→</p>
+<div class="paso entra d4"><p class="chico">16 de diciembre · hoy</p><p class="grande sube">+15,5&nbsp;%</p><p class="chico">US$&nbsp;100 → US$&nbsp;115,5</p></div>
+</div>
+<p class="texto entra d4" style="margin-top:56px;">Del piso al pico, en tres meses, se multiplicó por <b>4,8</b>. Y aun después de devolver casi todo, terminó arriba.</p>
+<aside>ALAB: mínimo −44,2 % el 30 de marzo, máximo +169,0 % el 30 de junio. 269 / 55,8 ≈ 4,8 veces.</aside>
+</section>
+
+<section id="dias" class="fondo-2">
+<p class="eyebrow entra">Los días de infarto</p>
+<h2 class="entra d1">El mejor y el peor día del año</h2>
+<div class="duelo">
+<div class="tarjeta-dia entra d2">
+<p class="chico">El mejor día · 23 de noviembre</p>
+<p class="grande sube">+23,2&nbsp;%</p>
+<p class="quien"><b>ALAB</b>, de Chipi, en una sola rueda.</p>
+</div>
+<div class="tarjeta-dia entra d3">
+<p class="chico">El peor día · 30 de octubre</p>
+<p class="grande baja">−29,2&nbsp;%</p>
+<p class="quien"><b>RDDT</b>, de Juka, en una sola rueda.</p>
+</div>
+</div>
+<aside>Variación de cierre a cierre entre dos ruedas seguidas, entre las siete acciones del juego.</aside>
+</section>
+
+<section id="jugadores" data-transition="fade">
+<p class="eyebrow entra">Por jugador</p>
+<h2 class="entra d1">Cómo le fue a cada uno</h2>
+<table class="tabla entra d2">
+<tr><th>Jugador</th><th>Acciones</th><th class="num">Puso</th><th class="num">Hoy vale</th><th class="num">Resultado</th></tr>
+<tr><td class="nombre">Panci</td><td class="acc">MU, QCOM, URA, ORCL</td><td class="num">US$&nbsp;400</td><td class="num">US$&nbsp;465,8</td><td class="num pct sube">+16,4&nbsp;%</td></tr>
+<tr><td class="nombre">Chipi</td><td class="acc">ALAB</td><td class="num">US$&nbsp;100</td><td class="num">US$&nbsp;115,5</td><td class="num pct sube">+15,5&nbsp;%</td></tr>
+<tr><td class="nombre">Choco</td><td class="acc">EWZ</td><td class="num">US$&nbsp;100</td><td class="num">US$&nbsp;89,4</td><td class="num pct baja">−10,6&nbsp;%</td></tr>
+<tr><td class="nombre">Juka</td><td class="acc">RDDT</td><td class="num">US$&nbsp;100</td><td class="num">US$&nbsp;40,4</td><td class="num pct baja">−59,6&nbsp;%</td></tr>
+</table>
+<p class="texto entra d3" style="margin-top:44px;">Ojo: sin Micron, las otras tres de Panci perdieron <b>29,5&nbsp;%</b>. Chipi, con una sola acción, quedó a menos de un punto.</p>
+<aside>Resultado de cada jugador: lo que valen hoy sus acciones contra lo que puso el 2 de enero.</aside>
+</section>
+
+<section id="canasta" class="fondo-2">
+<p class="eyebrow entra">La canasta Rodolfo</p>
+<h2 class="entra d1">US$&nbsp;700 que se fueron de paseo y volvieron con US$&nbsp;711,1</h2>
+<div class="grafico entra d2">
+<svg width="1664" height="440" viewBox="0 0 1664 440" aria-label="Evolución de la canasta en el año: sube hasta US$&nbsp;1.126,7 el 22 de junio y termina en US$&nbsp;711,1 el 16 de diciembre">
+<line x1="0" y1="324.2" x2="1664" y2="324.2" stroke="#9A91B5" stroke-width="3" stroke-dasharray="10 10"/>
+<path class="trazo" pathLength="1000" fill="none" stroke="#FBF6EC" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M0.0 324.2 L7.0 323.8 L14.0 312.3 L21.0 312.3 L28.0 319.2 L35.0 312.7 L41.9 308.3 L48.9 307.3 L55.9 312.7 L62.9 319.4 L69.9 309.0 L76.9 314.7 L83.9 312.0 L90.9 304.4 L97.9 304.4 L104.9 312.1 L111.9 305.8 L118.9 296.8 L125.8 305.8 L132.8 326.7 L139.8 324.8 L146.8 328.0 L153.8 354.8 L160.8 368.3 L167.8 350.7 L174.8 335.0 L181.8 337.3 L188.8 345.4 L195.8 358.6 L202.8 354.3 L209.7 361.8 L216.7 349.0 L223.7 347.1 L230.7 344.9 L237.7 354.8 L244.7 348.5 L251.7 342.7 L258.7 347.1 L265.7 355.8 L272.7 351.1 L279.7 373.7 L286.7 363.2 L293.6 368.5 L300.6 378.9 L307.6 368.5 L314.6 368.2 L321.6 358.1 L328.6 370.4 L335.6 371.2 L342.6 359.9 L349.6 352.9 L356.6 357.8 L363.6 362.3 L370.6 378.1 L377.5 371.7 L384.5 378.3 L391.5 377.6 L398.5 394.8 L405.5 399.1 L412.5 412.4 L419.5 391.4 L426.5 385.9 L433.5 382.7 L440.5 380.0 L447.5 381.5 L454.5 363.2 L461.4 360.8 L468.4 351.6 L475.4 331.8 L482.4 316.3 L489.4 311.9 L496.4 307.0 L503.4 306.1 L510.4 304.3 L517.4 304.6 L524.4 286.1 L531.4 296.6 L538.4 284.6 L545.3 282.8 L552.3 299.9 L559.3 294.4 L566.3 280.2 L573.3 265.5 L580.3 260.9 L587.3 232.3 L594.3 217.3 L601.3 230.0 L608.3 203.8 L615.3 181.4 L622.3 208.3 L629.2 195.2 L636.2 202.2 L643.2 216.9 L650.2 234.1 L657.2 229.8 L664.2 201.2 L671.2 183.7 L678.2 175.8 L685.2 132.9 L692.2 109.0 L699.2 89.0 L706.2 85.0 L713.1 60.5 L720.1 62.3 L727.1 78.6 L734.1 151.0 L741.1 122.7 L748.1 134.2 L755.1 158.9 L762.1 118.9 L769.1 120.1 L776.1 75.1 L783.1 106.0 L790.1 102.8 L797.0 60.2 L804.0 41.9 L811.0 104.6 L818.0 112.6 L825.0 78.7 L832.0 102.4 L839.0 74.3 L846.0 65.0 L853.0 107.1 L860.0 131.2 L867.0 110.8 L873.9 145.0 L880.9 139.8 L887.9 115.3 L894.9 120.0 L901.9 155.6 L908.9 146.3 L915.9 168.2 L922.9 203.1 L929.9 210.6 L936.9 206.9 L943.9 173.9 L950.9 173.0 L957.8 172.8 L964.8 206.4 L971.8 207.5 L978.8 236.9 L985.8 264.8 L992.8 210.8 L999.8 229.1 L1006.8 212.6 L1013.8 175.6 L1020.8 194.6 L1027.8 192.8 L1034.8 197.4 L1041.7 201.5 L1048.7 188.2 L1055.7 175.8 L1062.7 167.9 L1069.7 165.8 L1076.7 193.6 L1083.7 199.6 L1090.7 194.6 L1097.7 190.8 L1104.7 208.1 L1111.7 192.3 L1118.7 188.2 L1125.6 182.1 L1132.6 193.3 L1139.6 183.9 L1146.6 201.6 L1153.6 189.0 L1160.6 181.2 L1167.6 157.6 L1174.6 163.5 L1181.6 155.6 L1188.6 174.1 L1195.6 173.2 L1202.6 200.7 L1209.5 201.4 L1216.5 197.4 L1223.5 172.7 L1230.5 168.7 L1237.5 137.2 L1244.5 115.5 L1251.5 129.0 L1258.5 132.3 L1265.5 129.2 L1272.5 151.3 L1279.5 145.1 L1286.5 145.5 L1293.4 137.7 L1300.4 140.2 L1307.4 128.8 L1314.4 119.7 L1321.4 118.4 L1328.4 145.9 L1335.4 143.9 L1342.4 162.4 L1349.4 169.6 L1356.4 198.0 L1363.4 188.5 L1370.4 211.3 L1377.3 204.9 L1384.3 204.0 L1391.3 199.2 L1398.3 230.5 L1405.3 225.1 L1412.3 235.3 L1419.3 214.9 L1426.3 196.1 L1433.3 213.2 L1440.3 260.8 L1447.3 289.1 L1454.3 279.1 L1461.2 290.9 L1468.2 351.0 L1475.2 333.4 L1482.2 305.5 L1489.2 310.4 L1496.2 279.0 L1503.2 287.9 L1510.2 296.9 L1517.2 326.3 L1524.2 326.3 L1531.2 331.8 L1538.2 340.4 L1545.1 385.8 L1552.1 331.9 L1559.1 361.7 L1566.1 366.4 L1573.1 336.9 L1580.1 323.6 L1587.1 312.3 L1594.1 325.0 L1601.1 311.8 L1608.1 333.2 L1615.1 353.5 L1622.1 357.5 L1629.0 334.2 L1636.0 354.4 L1643.0 339.4 L1650.0 347.3 L1657.0 342.8 L1664.0 316.9"/>
+<circle cx="804" cy="42" r="12" fill="#4ADE9B"/>
+<circle cx="413" cy="412" r="12" fill="#FF7A6B"/>
+<circle cx="1656" cy="317" r="12" fill="#F5B83D"/>
+</svg>
+<p class="etq" style="left:834px;top:22px;">22 jun · <b>US$&nbsp;1.126,7</b> (+61&nbsp;%)</p>
+<p class="etq" style="left:446px;top:394px;">30 mar · <b>US$&nbsp;566,8</b> (−19&nbsp;%)</p>
+<p class="ref" style="left:1062px;top:292px;">US$&nbsp;700 invertidos</p>
+<p class="mes-eje" style="left:0px;">ene</p>
+<p class="mes-eje" style="left:140px;">feb</p>
+<p class="mes-eje" style="left:273px;">mar</p>
+<p class="mes-eje" style="left:426px;">abr</p>
+<p class="mes-eje" style="left:573px;">may</p>
+<p class="mes-eje" style="left:706px;">jun</p>
+<p class="mes-eje" style="left:853px;">jul</p>
+<p class="mes-eje" style="left:1007px;">ago</p>
+<p class="mes-eje" style="left:1147px;">sep</p>
+<p class="mes-eje" style="left:1293px;">oct</p>
+<p class="mes-eje" style="left:1447px;">nov</p>
+<p class="mes-eje" style="left:1587px;">dic</p>
+</div>
+<aside>La canasta: US$ 100 en cada una de las siete acciones. Llegó a +61 % el 22 de junio, tocó −19 % el 30 de marzo y al 16 de diciembre está en +1,6 %.</aside>
+</section>
+
+<section id="versus" class="fondo-oro">
+<p class="eyebrow entra">Contra el mercado</p>
+<h2 class="entra d1">¿Le ganamos al S&amp;P 500?</h2>
+<div class="versus">
+<div class="lado entra d2"><p class="quien">La canasta Rodolfo</p><p class="grande">+1,6&nbsp;%</p><p class="chico">US$&nbsp;700 → US$&nbsp;711,1</p></div>
+<div class="lado gana entra d3"><p class="quien">El S&amp;P 500 (SPY) · gana</p><p class="grande">+2,2&nbsp;%</p><p class="chico">US$&nbsp;700 → US$&nbsp;715,3</p></div>
+</div>
+<p class="texto entra d4">Por <b>unos US$&nbsp;4</b>, hubiera convenido comprar el índice y no pensar más. Casi, casi.</p>
+<aside>SPY es el fondo que replica al S&amp;P 500. Los mismos US$ 700 puestos en SPY el 2 de enero hoy valdrían US$ 715,3.</aside>
+</section>
+
+<section id="inflacion" style="justify-content:center;">
+<p class="eyebrow entra">Contra la inflación</p>
+<p class="gigante baja aparece d1">−2,0&nbsp;%</p>
+<h2 class="entra d2" style="margin-top:32px;">es lo que perdió la canasta en poder de compra</h2>
+<p class="texto entra d3" style="margin-top:40px;width:1450px;">La inflación de EE. UU. fue de <b>+3,7&nbsp;%</b> hasta noviembre. Los US$&nbsp;711,1 de hoy compran lo mismo que <b>US$&nbsp;685,7</b> en enero.</p>
+<aside>Inflación: índice de precios al consumidor de EE. UU. (CPI), de diciembre de 2025 a noviembre de 2026, el último publicado. 711,1 / 1,037 ≈ 685,7.</aside>
+</section>
+
+<section id="cierre" class="fondo-2">
+<div class="burbuja aparece" style="left:1420px;top:-180px;width:700px;height:700px;background:#F5B83D;"></div>
+<div class="burbuja aparece d2" style="left:1250px;top:700px;width:420px;height:420px;background:#FF7A6B;"></div>
+<div class="cierre-col">
+<img class="logo entra" src="imagenes/logo.png" alt="Logo de Rodolfo Stock Picks 2026">
+<h1 class="entra d1" style="width:1100px;">Gracias por jugar</h1>
+<p class="texto entra d2" style="width:1100px;">Capitán del año: <b>Micron, de Panci</b>. Ancla del año: <b>Reddit, de Juka</b>. Nos vemos en el 2027.</p>
+</div>
+<aside>Cierre. Si el resumen se comparte antes del 31 de diciembre, los números todavía pueden moverse un poco.</aside>
+</section>
+
+</div>
+</main>
+<p class="girar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Girá el celular para verla en grande</p>
+<nav class="controles" aria-label="Navegación">
+  <span class="contador" id="contador">01 / 13</span>
+  <button type="button" id="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" id="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</nav>
+<script>
+(function () {
+  var escenario = document.getElementById("escenario");
+  var laminas = Array.prototype.slice.call(escenario.children);
+  var contador = document.getElementById("contador");
+  var progreso = document.getElementById("progreso");
+  var anterior = document.getElementById("anterior");
+  var siguiente = document.getElementById("siguiente");
+  var actual = -1;
+  var dos = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function ajustar() {
+    var escala = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    escenario.style.transform = "translate(-50%, -50%) scale(" + escala + ")";
+  }
+
+  function ir(i, conHistorial) {
+    i = Math.max(0, Math.min(laminas.length - 1, i));
+    if (i === actual) return;
+    if (actual >= 0) laminas[actual].classList.remove("activa");
+    actual = i;
+    laminas[i].classList.add("activa");
+    contador.textContent = dos(i + 1) + " / " + dos(laminas.length);
+    progreso.style.width = ((i + 1) / laminas.length) * 100 + "%";
+    anterior.disabled = i === 0;
+    siguiente.disabled = i === laminas.length - 1;
+    if (conHistorial && history.replaceState) history.replaceState(null, "", "#" + laminas[i].id);
+  }
+
+  function desdeHash() {
+    var id = location.hash.slice(1);
+    var i = laminas.findIndex(function (l) { return l.id === id; });
+    ir(i >= 0 ? i : 0, false);
+  }
+
+  anterior.addEventListener("click", function () { ir(actual - 1, true); });
+  siguiente.addEventListener("click", function () { ir(actual + 1, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); ir(actual + 1, true); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); ir(actual - 1, true); }
+    else if (e.key === "Home") ir(0, true);
+    else if (e.key === "End") ir(laminas.length - 1, true);
+  });
+
+  var x0 = null, y0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(actual + (dx < 0 ? 1 : -1), true);
+    x0 = null;
+  }, { passive: true });
+  document.querySelector(".marco").addEventListener("click", function (e) {
+    if (e.target.closest("a, button")) return;
+    ir(actual + (e.clientX > window.innerWidth / 3 ? 1 : -1), true);
+  });
+
+  window.addEventListener("resize", ajustar);
+  window.addEventListener("hashchange", desdeHash);
+  ajustar();
+  desdeHash();
+})();
+</script>
+</body>
+</html>
