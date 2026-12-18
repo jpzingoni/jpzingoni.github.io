@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fundamentalistas del menudo · Wrapped 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fundamentalistas del menudo · Wrapped 2026">
+<meta property="og:description" content="Cuatro amigos, tres países, un consejo de sabios y muchos tuits.">
+<meta property="og:image" content="https://jpzingoni.com/presentaciones/fundamentalistas-2026-1443809b/imagenes/vista_previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:url" content="https://jpzingoni.com/presentaciones/fundamentalistas-2026-1443809b/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #0E2A23;
+  --cream: #F6F3E8;
+  --pink: #FF7A59;
+  --yellow: #D4F25C;
+  --mint: #7CE0C3;
+  --blue: #7FC8F8;
+  --lilac: #C9A7FF;
+  --purple: #1F7A55;
+  --soft-dark: #3E5A50;
+  --soft-light: #CFE5DA;
+}
+
+section {
+  padding: 120px 88px;
+  box-sizing: border-box;
+  font-family: 'Nunito Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  color: var(--night);
+  background: var(--cream);
+}
+
+section.dark { background: var(--night); color: var(--cream); }
+section.pink { background: var(--pink); color: var(--night); }
+section.yellow { background: var(--yellow); color: var(--night); }
+
+h1, h2, h3 { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; margin: 0; line-height: 1.02; }
+h1 { font-size: 150px; font-weight: 700; }
+h2 { font-size: 96px; font-weight: 700; }
+h3 { font-size: 44px; font-weight: 600; }
+p { margin: 0; font-size: 36px; line-height: 1.3; }
+
+.eyebrow { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin-bottom: 24px; }
+section.dark .eyebrow { color: var(--yellow); }
+section.pink .eyebrow, section.yellow .eyebrow { color: var(--night); }
+
+.lead { font-size: 44px; line-height: 1.25; color: var(--soft-dark); }
+section.dark .lead { color: var(--soft-light); }
+section.pink .lead, section.yellow .lead { color: var(--night); }
+
+.big { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 150px; line-height: 1; }
+.spacer { flex: 1; }
+
+/* avatars */
+.av { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 6px solid var(--cream); box-shadow: 0 10px 0 rgba(14,42,35,0.18); }
+.av p { font-size: 72px; line-height: 1; }
+.av.sm { width: 96px; height: 96px; border-width: 4px; }
+.av.sm p { font-size: 46px; }
+.av.mati { background: var(--pink); }
+.av.tobi { background: var(--blue); }
+.av.juan { background: var(--yellow); }
+.av.joaco { background: var(--mint); }
+.flag { font-size: 56px; line-height: 1; }
+
+.crew { display: flex; justify-content: space-between; }
+.crew .who { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.crew .who p.name { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 34px; font-weight: 600; }
+
+/* stickers */
+.sticker { display: inline-block; background: var(--cream); color: var(--night); border: 6px solid #FBFBF8; border-radius: 28px; padding: 14px 28px; box-shadow: 0 10px 0 rgba(14,42,35,0.25); font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 40px; }
+.sticker.pinkbg { background: var(--pink); }
+.sticker.yellowbg { background: var(--yellow); }
+.sticker.mintbg { background: var(--mint); }
+.sticker.bluebg { background: var(--blue); }
+.sticker.lilacbg { background: var(--lilac); }
+
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.tile { border-radius: 36px; padding: 44px 40px; box-sizing: border-box; background: #183D33; }
+.tile .num { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 100px; line-height: 1; color: var(--yellow); }
+.tile .lbl { font-size: 34px; color: var(--soft-light); margin-top: 12px; }
+.tile.wide { grid-column: span 2; }
+
+/* ranking bars */
+.rank { display: flex; flex-direction: column; gap: 64px; }
+.row { display: flex; align-items: center; gap: 28px; }
+.row .info { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.row .top { display: flex; justify-content: space-between; align-items: baseline; }
+.row .top h3 { font-size: 56px; }
+.row .top .count { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 56px; font-weight: 700; }
+.row .bar { height: 40px; border-radius: 20px; }
+.row .note { font-size: 32px; color: var(--soft-light); }
+
+/* awards */
+.awards { display: flex; flex-direction: column; gap: 28px; }
+.award { display: flex; align-items: center; gap: 26px; background: #FBFBF8; border-radius: 32px; padding: 30px 32px; box-sizing: border-box; box-shadow: 0 8px 0 rgba(14,42,35,0.10); }
+.award .emo { font-size: 64px; line-height: 1; width: 84px; text-align: center; }
+.award .txt { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.award .txt h3 { font-size: 42px; }
+.award .txt p { font-size: 31px; color: var(--soft-dark); }
+.award .av.sm { flex: none; }
+
+/* signature cards */
+.sig { display: flex; flex-direction: column; gap: 36px; }
+.sigcard { display: flex; align-items: center; gap: 28px; border-radius: 36px; padding: 40px 36px; box-sizing: border-box; background: #183D33; }
+.sigcard .body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.sigcard .body h3 { font-size: 48px; color: var(--cream); }
+.sigcard .body p { font-size: 32px; color: var(--soft-light); }
+.sigcard .word { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 64px; color: var(--yellow); }
+
+/* month bars */
+.months { display: flex; align-items: flex-end; gap: 14px; height: 720px; }
+.months .m { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; height: 100%; }
+.months .m .b { width: 100%; border-radius: 14px 14px 6px 6px; background: var(--purple); }
+.months .m .b.hot { background: var(--pink); }
+.months .m p { font-size: 30px; font-weight: 700; color: var(--soft-dark); }
+.months .m p.v { font-size: 26px; color: var(--night); }
+
+/* timeline */
+.tl { display: flex; flex-direction: column; gap: 52px; }
+.ev { display: flex; gap: 26px; align-items: flex-start; }
+.ev .mo { flex: none; width: 150px; border-radius: 24px; padding: 14px 0; text-align: center; font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 36px; color: var(--night); }
+.ev .d { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.ev .d h3 { font-size: 46px; }
+.ev .d p { font-size: 33px; color: var(--soft-dark); }
+section.dark .ev .d p { color: var(--soft-light); }
+
+/* chat bubbles */
+.chat { display: flex; flex-direction: column; gap: 36px; }
+.msg { display: flex; align-items: flex-end; gap: 20px; }
+.bubble { background: #FBFBF8; color: var(--night); border-radius: 36px 36px 36px 8px; padding: 24px 32px; box-sizing: border-box; box-shadow: 0 8px 0 rgba(14,42,35,0.18); max-width: 800px; }
+.bubble .who { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 600; font-size: 30px; color: var(--purple); margin-bottom: 6px; }
+.bubble p.t { font-size: 46px; line-height: 1.2; font-weight: 700; }
+.msg.me { flex-direction: row-reverse; }
+.msg.me .bubble { background: #E6F7C2; border-radius: 36px 36px 8px 36px; }
+
+/* quotes */
+.quotes { display: flex; flex-direction: column; gap: 40px; }
+.quote { border-radius: 36px; padding: 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; color: var(--night); }
+.quote p.q { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 50px; font-weight: 600; line-height: 1.15; }
+.quote p.by { font-size: 31px; font-weight: 700; }
+.quote.c1 { background: var(--yellow); }
+.quote.c2 { background: var(--mint); }
+.quote.c3 { background: var(--lilac); }
+.quote.c4 { background: var(--blue); }
+.quote.c5 { background: #F9C49A; }
+
+/* sagas */
+.sagas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.saga { background: #FBFBF8; border-radius: 36px; padding: 32px 30px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 0 rgba(14,42,35,0.10); }
+.saga .emo { font-size: 72px; line-height: 1; }
+.saga h3 { font-size: 42px; }
+.saga p { font-size: 29px; color: var(--soft-dark); }
+
+/* greta steps */
+.steps { display: flex; flex-direction: column; gap: 24px; }
+.step { display: flex; align-items: center; gap: 24px; background: rgba(246,243,232,0.6); border-radius: 30px; padding: 28px 32px; box-sizing: border-box; }
+.step .emo { font-size: 64px; line-height: 1; width: 80px; text-align: center; }
+.step p { font-size: 38px; font-weight: 700; }
+.step p span.when { font-weight: 400; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } to { opacity: 1; } }
+.r1 { animation: rise 0.5s ease-out both; }
+.r2 { animation: rise 0.5s ease-out 0.15s both; }
+.r3 { animation: rise 0.5s ease-out 0.3s both; }
+.r4 { animation: rise 0.5s ease-out 0.45s both; }
+.r5 { animation: rise 0.5s ease-out 0.6s both; }
+.pop { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1) 0.5s both; }
+.pop2 { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1) 0.7s both; }
+html, body { margin: 0; height: 100%; background: #081a15; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+.marco { position: fixed; inset: 0; overflow: hidden; }
+.escenario { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: center; }
+.escenario > section { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; display: none; }
+.escenario > section.activa { display: flex; }
+.escenario aside { display: none; }
+.progreso { position: fixed; left: 0; top: 0; height: 4px; width: 0; background: var(--yellow); z-index: 5; transition: width .3s ease; }
+.controles { position: fixed; right: 16px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; display: flex; align-items: center; gap: 8px;
+  font: 700 13px/1 'Nunito Sans', Arial, sans-serif; color: var(--soft-light); }
+.controles button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(14, 42, 35, .75);
+  color: var(--cream); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.controles button:hover:not(:disabled) { border-color: var(--yellow); }
+.controles button:disabled { opacity: .35; cursor: default; }
+.controles svg { width: 18px; height: 18px; }
+.contador { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: reduce) { .escenario * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+<main class="marco">
+<div class="escenario" id="escenario">
+<section id="cover" class="dark" data-transition="push">
+<p class="eyebrow r1">Grupo de WhatsApp · 2026</p>
+<h1 class="r2" style="font-size:96px;">Fundamentalistas del menudo</h1>
+<h2 class="r3" style="font-size:120px; color:var(--yellow); margin-top:16px;">Wrapped 2026</h2>
+<p class="lead r4" style="margin-top:48px; width:820px;">Cuatro amigos, tres países, un consejo de sabios y muchos tuits. Esto fue nuestro año.</p>
+<div class="spacer"></div>
+<div class="crew r5">
+<div class="who"><div class="av mati"><p>🥐</p></div><p class="name">Mati</p></div>
+<div class="who"><div class="av tobi"><p>🐐</p></div><p class="name">Tobi</p></div>
+<div class="who"><div class="av juan"><p>🙏</p></div><p class="name">Juan</p></div>
+<div class="who"><div class="av joaco"><p>📈</p></div><p class="name">Joaco</p></div>
+</div>
+<div class="sticker yellowbg pop" style="position:absolute; left:600px; top:1180px; width:360px; text-align:center; transform:rotate(7deg);">🇦🇷 🇫🇷 🇪🇸 un solo grupo</div>
+<div class="sticker pinkbg pop2" style="position:absolute; left:120px; top:1330px; width:340px; text-align:center; transform:rotate(-6deg);">📊 5.752 mensajes</div>
+<aside>Fuente: exportación del chat “Fundamentalistas del menudo”, mensajes del 1 de enero al 18 de diciembre de 2026.</aside>
+</section>
+
+<section id="numeros" class="dark">
+<p class="eyebrow r1">El año en números</p>
+<h2 class="r2">El balance del ejercicio 2026</h2>
+<div class="tiles r3" style="margin-top:64px;">
+<div class="tile wide"><p class="num" style="font-size:150px;">5.752</p><p class="lbl">mensajes en 2026, del 1 de enero al 18 de diciembre</p></div>
+<div class="tile"><p class="num">218</p><p class="lbl">días con charla, de 352 posibles</p></div>
+<div class="tile"><p class="num">16</p><p class="lbl">mensajes por día, en promedio</p></div>
+<div class="tile"><p class="num">672</p><p class="lbl">fotos, stickers, audios y videos</p></div>
+<div class="tile"><p class="num">392</p><p class="lbl">mensajes con un “jaja” adentro</p></div>
+<div class="tile wide"><p class="num" style="color:var(--pink);">21/10/2022</p><p class="lbl">el día que nació el grupo, como “Pipu pitrelli audios”. Ya son 4 años.</p></div>
+</div>
+<div class="sticker mintbg pop" style="position:absolute; left:650px; top:96px; width:330px; text-align:center; transform:rotate(8deg);">📈 balance positivo</div>
+</section>
+
+<section id="ranking" class="dark">
+<p class="eyebrow r1">El ranking</p>
+<h2 class="r2">¿Quién habló más?</h2>
+<p class="lead r2" style="margin-top:24px;">Mensajes enviados por cada uno en 2026.</p>
+<div class="rank" style="margin-top:72px;">
+<div class="row r3"><div class="av mati"><p>🥐</p></div><div class="info"><div class="top"><h3>🥇 Mati</h3><p class="count" style="color:var(--pink);">2.087</p></div><div class="bar" style="width:100%; background:var(--pink);"></div><p class="note">El que más habló: 36 de cada 100 mensajes, y desde Francia</p></div></div>
+<div class="row r3"><div class="av tobi"><p>🐐</p></div><div class="info"><div class="top"><h3>🥈 Tobi</h3><p class="count" style="color:var(--blue);">1.319</p></div><div class="bar" style="width:63.2%; background:var(--blue);"></div><p class="note">Le ganó el segundo puesto a Juan por 8 mensajes</p></div></div>
+<div class="row r4"><div class="av juan"><p>🙏</p></div><div class="info"><div class="top"><h3>🥉 Juan</h3><p class="count" style="color:var(--yellow);">1.311</p></div><div class="bar" style="width:62.8%; background:var(--yellow);"></div><p class="note">Foto finish: 8 mensajes del segundo lugar</p></div></div>
+<div class="row r5"><div class="av joaco"><p>📈</p></div><div class="info"><div class="top"><h3>Joaco</h3><p class="count" style="color:var(--mint);">1.035</p></div><div class="bar" style="width:49.6%; background:var(--mint);"></div><p class="note">El que menos habló. Entre el máster, la tesis y la catalana, se entiende</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker yellowbg pop" style="align-self:flex-end; transform:rotate(-4deg);">👑 Rey del chat: el Colo</div>
+</section>
+
+<section id="nombres" class="pink">
+<p class="eyebrow r1">Identidad corporativa</p>
+<h2 class="r2">Dos cambios de nombre en tres días</h2>
+<p class="lead r3" style="margin-top:24px;">Así llegamos a “Fundamentalistas del menudo”.</p>
+<div class="tl" style="margin-top:64px;">
+<div class="ev r3"><p class="mo" style="background:var(--cream);">2022</p><div class="d"><h3>Pipu pitrelli audios</h3><p style="color:var(--night);">El nombre con el que nació el grupo, el 21 de octubre de 2022.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--cream);">ENE</p><div class="d"><h3>Esquemas Ponce y gatos sin nombre</h3><p style="color:var(--night);">Así arrancó 2026.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--yellow);">12/1</p><div class="d"><h3>Jerome Powell supporters account</h3><p style="color:var(--night);">Obra de Mati, el día que Trump fue contra el titular de la Fed. “Este grupo banca a Jerry.”</p></div></div>
+<div class="ev r5"><p class="mo" style="background:var(--mint);">14/1</p><div class="d"><h3>Fundamentalistas del menudo</h3><p style="color:var(--night);">Obra de Tobi. Y ahí quedó.</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker yellowbg pop" style="align-self:flex-start; transform:rotate(-4deg);">🖼️ Y la foto del grupo cambió 6 veces</div>
+</section>
+
+<section id="premios" class="yellow">
+<p class="eyebrow r1">Los premios 2026</p>
+<h2 class="r2">Y el premio es para…</h2>
+<div class="awards" style="margin-top:56px;">
+<div class="award r3"><p class="emo">⏰</p><div class="txt"><h3>Despertador oficial</h3><p>Tobi arrancó la charla del día 87 veces</p></div><div class="av tobi sm"><p>🐐</p></div></div>
+<div class="award r3"><p class="emo">🌙</p><div class="txt"><h3>Última palabra</h3><p>Tobi también cerró el día: 104 veces</p></div><div class="av tobi sm"><p>🐐</p></div></div>
+<div class="award r3"><p class="emo">🦉</p><div class="txt"><h3>El falso búho</h3><p>Mati: 75 mensajes entre las 0 y las 5 de Argentina. En Francia ya es de mañana</p></div><div class="av mati sm"><p>🥐</p></div></div>
+<div class="award r4"><p class="emo">😂</p><div class="txt"><h3>El más risueño</h3><p>Juan: 142 mensajes con “jaja”</p></div><div class="av juan sm"><p>🙏</p></div></div>
+<div class="award r4"><p class="emo">🔗</p><div class="txt"><h3>Repartidor de tuits</h3><p>Juan: 91 links, 76 de ellos de X</p></div><div class="av juan sm"><p>🙏</p></div></div>
+<div class="award r4"><p class="emo">❓</p><div class="txt"><h3>El preguntón</h3><p>Mati: 172 mensajes con signo de pregunta</p></div><div class="av mati sm"><p>🥐</p></div></div>
+<div class="award r5"><p class="emo">📸</p><div class="txt"><h3>El fotógrafo</h3><p>Mati: 221 fotos, stickers y audios</p></div><div class="av mati sm"><p>🥐</p></div></div>
+<div class="award r5"><p class="emo">📣</p><div class="txt"><h3>El apodo del año</h3><p>“Colo”: 118 mensajes lo nombran</p></div><div class="av mati sm"><p>🥐</p></div></div>
+</div>
+</section>
+
+<section id="firmas" class="dark">
+<p class="eyebrow r1">Palabras y emojis</p>
+<h2 class="r2">Cada uno tiene su firma</h2>
+<p class="lead r2" style="margin-top:24px;">La palabra que más los delata y su emoji favorito.</p>
+<div class="sig" style="margin-top:64px;">
+<div class="sigcard r3"><div class="av juan"><p>🙏</p></div><div class="body"><h3>Juan</h3><p>“Duele” y “Emociona”, 13 veces cada una. Y 41 🙏: el que más emojis mandó (85)</p></div><p class="word">Duele</p></div>
+<div class="sigcard r3"><div class="av mati"><p>🥐</p></div><div class="body"><h3>Mati</h3><p>“Literal” 16 veces y “verdad” 39. Se ríe en idioma propio: “jasjajsj”</p></div><p class="word">Literal</p></div>
+<div class="sigcard r4"><div class="av joaco"><p>📈</p></div><div class="body"><h3>Joaco</h3><p>“Millones” 22 veces. Sus emojis: ✔️, 📊 y 📈, como buen analista</p></div><p class="word">Millones</p></div>
+<div class="sigcard r5"><div class="av tobi"><p>🐐</p></div><div class="body"><h3>Tobi</h3><p>“Igualmente” y “killer”. Mandó solo 18 emojis en todo el año</p></div><p class="word">Killer</p></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker pinkbg pop" style="align-self:center; transform:rotate(-3deg);">🙏 Duele. Emociona.</div>
+</section>
+
+<section id="ritmo">
+<p class="eyebrow r1">El ritmo del año</p>
+<h2 class="r2">Mayo y julio, a pleno</h2>
+<p class="lead r2" style="margin-top:24px;">Mensajes por mes.</p>
+<div class="months r3" style="margin-top:48px; height:700px;">
+<div class="m"><p class="v">530</p><div class="b" style="height:321px;"></div><p>E</p></div>
+<div class="m"><p class="v">310</p><div class="b" style="height:188px;"></div><p>F</p></div>
+<div class="m"><p class="v">491</p><div class="b" style="height:298px;"></div><p>M</p></div>
+<div class="m"><p class="v">798</p><div class="b" style="height:484px;"></div><p>A</p></div>
+<div class="m"><p class="v" style="color:#B8401F;">990</p><div class="b hot" style="height:600px;"></div><p>M</p></div>
+<div class="m"><p class="v">624</p><div class="b" style="height:378px;"></div><p>J</p></div>
+<div class="m"><p class="v">928</p><div class="b" style="height:563px;"></div><p>J</p></div>
+<div class="m"><p class="v">180</p><div class="b" style="height:109px;"></div><p>A</p></div>
+<div class="m"><p class="v">308</p><div class="b" style="height:187px;"></div><p>S</p></div>
+<div class="m"><p class="v">121</p><div class="b" style="height:73px;"></div><p>O</p></div>
+<div class="m"><p class="v">303</p><div class="b" style="height:184px;"></div><p>N</p></div>
+<div class="m"><p class="v">169</p><div class="b" style="height:102px;"></div><p>D</p></div>
+</div>
+<div class="awards" style="margin-top:64px;">
+<div class="award r4"><p class="emo">🔥</p><div class="txt"><h3>El día récord: 16 de julio</h3><p>299 mensajes, el día después de la semi del Mundial</p></div></div>
+<div class="award r4"><p class="emo">🕚</p><div class="txt"><h3>La hora pico: 11 h</h3><p>664 mensajes a media mañana. Después, las 17 h</p></div></div>
+<div class="award r5"><p class="emo">📅</p><div class="txt"><h3>Viernes, el día más charlado</h3><p>1.136 mensajes. El sábado, el más tranquilo: 451</p></div></div>
+</div>
+</section>
+
+<section id="paises" class="dark">
+<p class="eyebrow r1">Sucursales</p>
+<h2 class="r2">Un grupo, tres países</h2>
+<p class="lead r2" style="margin-top:24px;">El consejo de sabios sesiona en tres husos horarios.</p>
+<div class="sig" style="margin-top:64px;">
+<div class="sigcard r3"><div class="av mati"><p>🥐</p></div><div class="body"><h3>Mati, el Colo · Francia</h3><p>Dos años viviendo allá. Este año se tomó un vuelo de Lyon a Bucarest para ver el Parlamento de Ceaușescu</p></div><p class="flag">🇫🇷</p></div>
+<div class="sigcard r4"><div class="av joaco"><p>📈</p></div><div class="body"><h3>Joaco, el Gallego · Barcelona</h3><p>Máster, tesis y “novia catalana”. Tras la semi llegó 40 minutos tarde a la oficina y no había nadie: “somos todos argentinos”</p></div><p class="flag">🇪🇸</p></div>
+<div class="sigcard r5"><div class="av juan"><p>🙏</p></div><div class="body"><h3>Juan y Tobi · Argentina</h3><p>Sede central. Los que mantienen el grupo a fuerza de tuits</p></div><p class="flag">🇦🇷</p></div>
+</div>
+<div class="spacer"></div>
+<div class="tile r5" style="background:var(--pink);"><p style="font-family:'Fredoka','Trebuchet MS',sans-serif; font-size:44px; font-weight:700; color:var(--night);">Cuando acá son las 11, la hora pico del grupo, en Francia y España ya es la tarde.</p></div>
+</section>
+
+<section id="momentos" class="pink" style="justify-content:center;">
+<p class="eyebrow r1">Parte 2</p>
+<h1 class="r2" style="font-size:170px;">Los momentos del año</h1>
+<p class="lead r3" style="margin-top:40px; width:820px;">Renuncias, consejos de sabios, un Mundial, una foto de perfil de 2016 y un vuelo a Bucarest. Mes a mes.</p>
+<div class="sticker yellowbg pop" style="position:absolute; left:560px; top:1420px; width:380px; text-align:center; transform:rotate(6deg);">📆 enero → diciembre</div>
+<div class="sticker mintbg pop2" style="position:absolute; left:120px; top:1560px; width:340px; text-align:center; transform:rotate(-5deg);">🧉 se viene</div>
+</section>
+
+<section id="primer-semestre">
+<p class="eyebrow r1">Enero a junio</p>
+<h2 class="r2">Primer semestre</h2>
+<div class="tl" style="margin-top:56px;">
+<div class="ev r3"><p class="mo" style="background:var(--pink);">ENE</p><div class="d"><h3>Bautismo y viaje del Colo</h3><p>Nace “Fundamentalistas del menudo”. El 27, Mati se vuelve unas semanas a Argentina. Tobi: “3 semanas en Argentina y volvió cacho castaña”.</p></div></div>
+<div class="ev r3"><p class="mo" style="background:var(--yellow);">FEB</p><div class="d"><h3>Llega la IA al laburo</h3><p>A Tobi le dan Claude Pro: “tenemos el boleto marcado”. Se anota en un curso, por las dudas.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--mint);">MAR</p><div class="d"><h3>El proyecto de 12 páginas</h3><p>Mati le hace armar a Claude el proyecto de la API. Veredicto de Joaco: “12 páginas. Mucho texto. No compro. One page”.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--blue);">ABR</p><div class="d"><h3>El efecto Mandela de Juan</h3><p>Descubre que escribe “Adornis”, con s: “me sale genuino”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:var(--lilac);">MAY</p><div class="d"><h3>Consejo de sabios y renuncia</h3><p>El 8, Joaco “cita formalmente al consejo”. El 20, el resumen de Tobi: “El negro renuncia”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:#F9C49A;">JUN</p><div class="d"><h3>Arranca el Mundial</h3><p>El 11, el mismo día del cumple de Tobi.</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker lilacbg pop" style="align-self:flex-end; transform:rotate(-4deg);">⏸️ fin del primer tiempo</div>
+</section>
+
+<section id="foto" class="dark">
+<p class="eyebrow r1">Momento del año · 8 de mayo</p>
+<h2 class="r2">La foto de perfil de Juan</h2>
+<p class="lead r2" style="margin-top:24px;">El día que el grupo le hizo una auditoría.</p>
+<div class="chat" style="margin-top:56px;">
+<div class="msg r3"><div class="av mati sm"><p>🥐</p></div><div class="bubble"><p class="who">Mati</p><p class="t">Negro, mano en el corazón, ¿de qué año es esa foto de perfil?</p></div></div>
+<div class="msg me r3"><div class="av juan sm"><p>🙏</p></div><div class="bubble"><p class="who">Juan</p><p class="t">Enero 2016. Confirmo</p></div></div>
+<div class="msg r4"><div class="av mati sm"><p>🥐</p></div><div class="bubble"><p class="who">Mati</p><p class="t">10 años con la misma foto</p></div></div>
+<div class="msg r5"><div class="av tobi sm"><p>🐐</p></div><div class="bubble"><p class="who">Tobi</p><p class="t">Está para un cambio, una de este lado de los 2020</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker yellowbg pop" style="align-self:flex-end; transform:rotate(-5deg);">📷 “El día que la cambie van a decir: lo hackearon” – Juan</div>
+</section>
+
+<section id="segundo-semestre">
+<p class="eyebrow r1">Julio a diciembre</p>
+<h2 class="r2">Segundo semestre</h2>
+<div class="tl" style="margin-top:56px;">
+<div class="ev r3"><p class="mo" style="background:var(--pink);">JUL</p><div class="d"><h3>Semi, festejo y final perdida</h3><p>El día después de la semi, récord: 299 mensajes. Joaco: “Fue lo más parecido a un recital del Indio Solari”. La final dolió.</p></div></div>
+<div class="ev r3"><p class="mo" style="background:var(--yellow);">AGO</p><div class="d"><h3>Modo ahorro</h3><p>Solo 180 mensajes: el grupo también se tomó vacaciones.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--mint);">SEP</p><div class="d"><h3>Lyon → Bucarest</h3><p>El grupo entero buscándole pasaje al Colo. Tobi: “6k el tomate pero vacaciones en Bucarest”.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--blue);">OCT</p><div class="d"><h3>El primer Tesla</h3><p>Mati: “Estoy por viajar en un Tesla después de dos años viviendo acá”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:var(--lilac);">NOV</p><div class="d"><h3>La IA toma el posgrado</h3><p>Tobi: “De las 15 presentaciones, hay 10 hechas con Claude”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:#F9C49A;">DIC</p><div class="d"><h3>Invitación oficial</h3><p>Mati: “Quedan invitados a mi cumpleaños”.</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker mintbg pop" style="align-self:flex-start; transform:rotate(4deg);">🥂 cierre de ejercicio</div>
+</section>
+
+<section id="frases" class="dark">
+<p class="eyebrow r1">Las frases del año</p>
+<h2 class="r2">Lo dijeron, quedó escrito</h2>
+<div class="quotes" style="margin-top:56px;">
+<div class="quote c1 r3"><p class="q">“Disfruten, sean felices. La vida es un ratito, manga de forros”</p><p class="by">Joaco, junio</p></div>
+<div class="quote c2 r3"><p class="q">“No te pongas triste porque terminó, alegrate porque sucedió”</p><p class="by">Mati, despidiendo el proyecto de la API. Joaco la usó en el máster</p></div>
+<div class="quote c3 r4"><p class="q">“Hay que aprender a vivir como Joaquín: llama pidiendo consejos en la semana pero nunca para el finde”</p><p class="by">Juan, en su cumpleaños</p></div>
+<div class="quote c4 r4"><p class="q">“Más mufa que el cumpleaños del negro”</p><p class="by">Tobi, ese mismo día</p></div>
+<div class="quote c5 r5"><p class="q">“Agarrá un libro, no muerden”</p><p class="by">Tobi, enero</p></div>
+</div>
+</section>
+
+<section id="sagas" class="yellow">
+<p class="eyebrow r1">Las sagas del año</p>
+<h2 class="r2">Los temas que nunca se fueron</h2>
+<div class="sagas" style="margin-top:56px;">
+<div class="saga r3"><p class="emo">🧠</p><h3>El consejo de sabios</h3><p>Videollamadas para decidir laburos e inversiones. Juan: “Tengo liquidez. Quiero ESTAR COMPRADO”</p></div>
+<div class="saga r3"><p class="emo">🐦</p><h3>La sección tuits</h3><p>141 links de X en el año. Juan mandó 76 y Tobi 57</p></div>
+<div class="saga r4"><p class="emo">🤖</p><h3>La IA</h3><p>Claude y ChatGPT, más de 20 menciones. Juan: “Lo puse a laburar al Colo y tiró abajo Claude”</p></div>
+<div class="saga r4"><p class="emo">⚽</p><h3>Messi y el Mundial</h3><p>45 mensajes. Arrancó en enero con Mati criticando la entrevista de Messi en Luzu</p></div>
+<div class="saga r5"><p class="emo">💘</p><h3>La catalana</h3><p>10 menciones. Tobi: “¿Ella entiende que es tu novia?”</p></div>
+<div class="saga r5"><p class="emo">🏢</p><h3>La pyme</h3><p>El side project que siempre está por arrancar. “Deberían ponerse a buscar clientes para la pyme”</p></div>
+</div>
+</section>
+
+<section id="cierre" class="dark" style="justify-content:center;">
+<p class="eyebrow r1">Fin del Wrapped · Día del Amigo</p>
+<div class="bubble r2" style="max-width:none; border-radius:44px 44px 44px 12px; padding:48px 52px;"><p class="who" style="font-size:34px;">Mati, 20 de julio</p><p class="t" style="font-size:60px; line-height:1.15;">Feliz día locos, por más años de videollamadas hablando sin saber y contando las mismas anécdotas</p></div>
+<h2 class="r3" style="margin-top:96px; color:var(--yellow);">Nos vemos en el Wrapped 2027 🙏</h2>
+<div class="crew r4" style="margin-top:96px;">
+<div class="who"><div class="av mati"><p>🥐</p></div><p class="name">Mati</p></div>
+<div class="who"><div class="av tobi"><p>🐐</p></div><p class="name">Tobi</p></div>
+<div class="who"><div class="av juan"><p>🙏</p></div><p class="name">Juan</p></div>
+<div class="who"><div class="av joaco"><p>📈</p></div><p class="name">Joaco</p></div>
+</div>
+<div class="sticker pinkbg pop" style="position:absolute; left:600px; top:200px; width:340px; text-align:center; transform:rotate(7deg);">🧉 salud, consejo</div>
+</section>
+
+</div>
+</main>
+<nav class="controles" aria-label="Navegación">
+  <span class="contador" id="contador">01 / 15</span>
+  <button type="button" id="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" id="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</nav>
+<script>
+(function () {
+  var escenario = document.getElementById("escenario");
+  var laminas = Array.prototype.slice.call(escenario.children);
+  var contador = document.getElementById("contador");
+  var progreso = document.getElementById("progreso");
+  var anterior = document.getElementById("anterior");
+  var siguiente = document.getElementById("siguiente");
+  var actual = -1;
+  var dos = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function ajustar() {
+    var escala = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    escenario.style.transform = "translate(-50%, -50%) scale(" + escala + ")";
+  }
+
+  function ir(i, conHistorial) {
+    i = Math.max(0, Math.min(laminas.length - 1, i));
+    if (i === actual) return;
+    if (actual >= 0) laminas[actual].classList.remove("activa");
+    actual = i;
+    laminas[i].classList.add("activa");
+    contador.textContent = dos(i + 1) + " / " + dos(laminas.length);
+    progreso.style.width = ((i + 1) / laminas.length) * 100 + "%";
+    anterior.disabled = i === 0;
+    siguiente.disabled = i === laminas.length - 1;
+    if (conHistorial && history.replaceState) history.replaceState(null, "", "#" + laminas[i].id);
+  }
+
+  function desdeHash() {
+    var id = location.hash.slice(1);
+    var i = laminas.findIndex(function (l) { return l.id === id; });
+    ir(i >= 0 ? i : 0, false);
+  }
+
+  anterior.addEventListener("click", function () { ir(actual - 1, true); });
+  siguiente.addEventListener("click", function () { ir(actual + 1, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); ir(actual + 1, true); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); ir(actual - 1, true); }
+    else if (e.key === "Home") ir(0, true);
+    else if (e.key === "End") ir(laminas.length - 1, true);
+  });
+
+  var x0 = null, y0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(actual + (dx < 0 ? 1 : -1), true);
+    x0 = null;
+  }, { passive: true });
+  document.querySelector(".marco").addEventListener("click", function (e) {
+    if (e.target.closest("a, button")) return;
+    ir(actual + (e.clientX > window.innerWidth / 3 ? 1 : -1), true);
+  });
+
+  window.addEventListener("resize", ajustar);
+  window.addEventListener("hashchange", desdeHash);
+  ajustar();
+  desdeHash();
+})();
+</script>
+</body>
+</html>
