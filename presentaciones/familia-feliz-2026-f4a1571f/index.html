@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Familia Feliz · Wrapped 2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Familia Feliz · Wrapped 2026">
+<meta property="og:description" content="Mamá, dos hijos y una cantidad absurda de gatos en el patio.">
+<meta property="og:image" content="https://jpzingoni.com/presentaciones/familia-feliz-2026-f4a1571f/imagenes/vista_previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:url" content="https://jpzingoni.com/presentaciones/familia-feliz-2026-f4a1571f/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #14213D;
+  --cream: #FFF6EC;
+  --pink: #FF6FA3;
+  --yellow: #FFC94D;
+  --mint: #7CE0C3;
+  --blue: #6FA8FF;
+  --lilac: #C9A7FF;
+  --purple: #2F5BD3;
+  --soft-dark: #44506B;
+  --soft-light: #D3DCF0;
+}
+
+section {
+  padding: 120px 88px;
+  box-sizing: border-box;
+  font-family: 'Nunito Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  color: var(--night);
+  background: var(--cream);
+}
+
+section.dark { background: var(--night); color: var(--cream); }
+section.pink { background: var(--pink); color: var(--night); }
+section.yellow { background: var(--yellow); color: var(--night); }
+
+h1, h2, h3 { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; margin: 0; line-height: 1.02; }
+h1 { font-size: 150px; font-weight: 700; }
+h2 { font-size: 96px; font-weight: 700; }
+h3 { font-size: 44px; font-weight: 600; }
+p { margin: 0; font-size: 36px; line-height: 1.3; }
+
+.eyebrow { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 32px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--purple); margin-bottom: 24px; }
+section.dark .eyebrow { color: var(--yellow); }
+section.pink .eyebrow, section.yellow .eyebrow { color: var(--night); }
+
+.lead { font-size: 44px; line-height: 1.25; color: var(--soft-dark); }
+section.dark .lead { color: var(--soft-light); }
+section.pink .lead, section.yellow .lead { color: var(--night); }
+
+.big { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 150px; line-height: 1; }
+.spacer { flex: 1; }
+
+/* avatars */
+.av { width: 150px; height: 150px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 6px solid var(--cream); box-shadow: 0 10px 0 rgba(20,33,61,0.18); }
+.av p { font-size: 72px; line-height: 1; }
+.av.sm { width: 96px; height: 96px; border-width: 4px; }
+.av.sm p { font-size: 46px; }
+.av.juli { background: var(--mint); }
+.av.juan { background: var(--yellow); }
+.av.soni { background: var(--pink); }
+.av.cat { background: var(--lilac); }
+
+.crew { display: flex; justify-content: space-between; }
+.crew .who { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.crew .who p.name { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 34px; font-weight: 600; }
+
+/* stickers */
+.sticker { display: inline-block; background: var(--cream); color: var(--night); border: 6px solid #FBFBF8; border-radius: 28px; padding: 14px 28px; box-shadow: 0 10px 0 rgba(20,33,61,0.25); font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 40px; }
+.sticker.pinkbg { background: var(--pink); }
+.sticker.yellowbg { background: var(--yellow); }
+.sticker.mintbg { background: var(--mint); }
+.sticker.bluebg { background: var(--blue); }
+.sticker.lilacbg { background: var(--lilac); }
+
+/* stat tiles */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.tile { border-radius: 36px; padding: 44px 40px; box-sizing: border-box; background: #22305A; }
+.tile .num { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 100px; line-height: 1; color: var(--yellow); }
+.tile .lbl { font-size: 34px; color: var(--soft-light); margin-top: 12px; }
+.tile.wide { grid-column: span 2; }
+
+/* ranking bars */
+.rank { display: flex; flex-direction: column; gap: 64px; }
+.row { display: flex; align-items: center; gap: 28px; }
+.row .info { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+.row .top { display: flex; justify-content: space-between; align-items: baseline; }
+.row .top h3 { font-size: 56px; }
+.row .top .count { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 56px; font-weight: 700; }
+.row .bar { height: 40px; border-radius: 20px; }
+.row .note { font-size: 32px; color: var(--soft-light); }
+
+/* awards */
+.awards { display: flex; flex-direction: column; gap: 28px; }
+.award { display: flex; align-items: center; gap: 26px; background: #FBFBF8; border-radius: 32px; padding: 30px 32px; box-sizing: border-box; box-shadow: 0 8px 0 rgba(20,33,61,0.10); }
+.award .emo { font-size: 64px; line-height: 1; width: 84px; text-align: center; }
+.award .txt { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.award .txt h3 { font-size: 42px; }
+.award .txt p { font-size: 31px; color: var(--soft-dark); }
+.award .av.sm { flex: none; }
+
+/* signature cards */
+.sig { display: flex; flex-direction: column; gap: 36px; }
+.sigcard { display: flex; align-items: center; gap: 28px; border-radius: 36px; padding: 40px 36px; box-sizing: border-box; background: #22305A; }
+.sigcard .body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.sigcard .body h3 { font-size: 48px; color: var(--cream); }
+.sigcard .body p { font-size: 32px; color: var(--soft-light); }
+.sigcard .word { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 64px; color: var(--yellow); }
+
+/* month bars */
+.months { display: flex; align-items: flex-end; gap: 14px; height: 720px; }
+.months .m { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; height: 100%; }
+.months .m .b { width: 100%; border-radius: 14px 14px 6px 6px; background: var(--purple); }
+.months .m .b.hot { background: var(--pink); }
+.months .m p { font-size: 30px; font-weight: 700; color: var(--soft-dark); }
+.months .m p.v { font-size: 26px; color: var(--night); }
+
+/* timeline */
+.tl { display: flex; flex-direction: column; gap: 52px; }
+.ev { display: flex; gap: 26px; align-items: flex-start; }
+.ev .mo { flex: none; width: 150px; border-radius: 24px; padding: 14px 0; text-align: center; font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 700; font-size: 36px; color: var(--night); }
+.ev .d { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.ev .d h3 { font-size: 46px; }
+.ev .d p { font-size: 33px; color: var(--soft-dark); }
+section.dark .ev .d p { color: var(--soft-light); }
+
+/* chat bubbles */
+.chat { display: flex; flex-direction: column; gap: 36px; }
+.msg { display: flex; align-items: flex-end; gap: 20px; }
+.bubble { background: #FBFBF8; color: var(--night); border-radius: 36px 36px 36px 8px; padding: 24px 32px; box-sizing: border-box; box-shadow: 0 8px 0 rgba(20,33,61,0.18); max-width: 800px; }
+.bubble .who { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-weight: 600; font-size: 30px; color: var(--purple); margin-bottom: 6px; }
+.bubble p.t { font-size: 46px; line-height: 1.2; font-weight: 700; }
+.msg.me { flex-direction: row-reverse; }
+.msg.me .bubble { background: #D8FDD2; border-radius: 36px 36px 8px 36px; }
+
+/* quotes */
+.quotes { display: flex; flex-direction: column; gap: 40px; }
+.quote { border-radius: 36px; padding: 40px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; color: var(--night); }
+.quote p.q { font-family: 'Fredoka', 'Trebuchet MS', sans-serif; font-size: 50px; font-weight: 600; line-height: 1.15; }
+.quote p.by { font-size: 31px; font-weight: 700; }
+.quote.c1 { background: var(--yellow); }
+.quote.c2 { background: var(--mint); }
+.quote.c3 { background: var(--lilac); }
+.quote.c4 { background: var(--blue); }
+.quote.c5 { background: #FFB4C8; }
+
+/* sagas */
+.sagas { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.saga { background: #FBFBF8; border-radius: 36px; padding: 40px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 0 rgba(20,33,61,0.10); }
+.saga .emo { font-size: 88px; line-height: 1; }
+.saga h3 { font-size: 46px; }
+.saga p { font-size: 31px; color: var(--soft-dark); }
+
+/* greta steps */
+.steps { display: flex; flex-direction: column; gap: 24px; }
+.step { display: flex; align-items: center; gap: 24px; background: rgba(255,244,230,0.55); border-radius: 30px; padding: 28px 32px; box-sizing: border-box; }
+.step .emo { font-size: 64px; line-height: 1; width: 80px; text-align: center; }
+.step p { font-size: 38px; font-weight: 700; }
+.step p span.when { font-weight: 400; }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6) rotate(-8deg); } to { opacity: 1; } }
+.r1 { animation: rise 0.5s ease-out both; }
+.r2 { animation: rise 0.5s ease-out 0.15s both; }
+.r3 { animation: rise 0.5s ease-out 0.3s both; }
+.r4 { animation: rise 0.5s ease-out 0.45s both; }
+.r5 { animation: rise 0.5s ease-out 0.6s both; }
+.pop { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1) 0.5s both; }
+.pop2 { animation: pop 0.45s cubic-bezier(.3,1.6,.5,1) 0.7s both; }
+html, body { margin: 0; height: 100%; background: #0b1428; overflow: hidden; }
+body { -webkit-tap-highlight-color: transparent; }
+.marco { position: fixed; inset: 0; overflow: hidden; }
+.escenario { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: center; }
+.escenario > section { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; display: none; }
+.escenario > section.activa { display: flex; }
+.escenario aside { display: none; }
+.progreso { position: fixed; left: 0; top: 0; height: 4px; width: 0; background: var(--yellow); z-index: 5; transition: width .3s ease; }
+.controles { position: fixed; right: 16px; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; display: flex; align-items: center; gap: 8px;
+  font: 700 13px/1 'Nunito Sans', Arial, sans-serif; color: var(--soft-light); }
+.controles button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(20, 33, 61, .75);
+  color: var(--cream); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.controles button:hover:not(:disabled) { border-color: var(--yellow); }
+.controles button:disabled { opacity: .35; cursor: default; }
+.controles svg { width: 18px; height: 18px; }
+.contador { min-width: 48px; text-align: center; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: reduce) { .escenario * { animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="progreso" id="progreso" aria-hidden="true"></div>
+<main class="marco">
+<div class="escenario" id="escenario">
+<section id="cover" class="dark" data-transition="push">
+<p class="eyebrow r1">Grupo de WhatsApp · 2026</p>
+<h1 class="r2" style="font-size:150px;">Familia Feliz</h1>
+<h2 class="r3" style="font-size:120px; color:var(--yellow); margin-top:16px;">Wrapped 2026</h2>
+<p class="lead r4" style="margin-top:48px; width:820px;">Mamá, dos hijos y una cantidad absurda de gatos en el patio. Esto fue nuestro año.</p>
+<div class="spacer"></div>
+<div class="crew r5" style="justify-content:space-around;">
+<div class="who"><div class="av soni"><p>🤣</p></div><p class="name">Soni</p></div>
+<div class="who"><div class="av juli"><p>🐀</p></div><p class="name">Juli</p></div>
+<div class="who"><div class="av juan"><p>🙏</p></div><p class="name">Juan</p></div>
+</div>
+<div class="sticker yellowbg pop" style="position:absolute; left:600px; top:1100px; width:360px; text-align:center; transform:rotate(7deg);">🐈 + 🐈 + 🐈 + 🐈…</div>
+<div class="sticker pinkbg pop2" style="position:absolute; left:120px; top:1250px; width:340px; text-align:center; transform:rotate(-6deg);">😛 Los Amoooo ♥️</div>
+<aside>Fuente: exportación del chat “FAMILIA FELIZ”, mensajes del 1 de enero al 19 de diciembre de 2026.</aside>
+</section>
+
+<section id="numeros" class="dark">
+<p class="eyebrow r1">El año en números</p>
+<h2 class="r2">Nuestro año más charlado</h2>
+<div class="tiles r3" style="margin-top:64px;">
+<div class="tile wide"><p class="num" style="font-size:150px;">2.292</p><p class="lbl">mensajes en 2026, más que 2022, 2023, 2024 y 2025 juntos (1.432)</p></div>
+<div class="tile"><p class="num">170</p><p class="lbl">días con charla en el año</p></div>
+<div class="tile"><p class="num">625</p><p class="lbl">fotos, videos y stickers, casi todos de gatos</p></div>
+<div class="tile"><p class="num">175</p><p class="lbl">🤣 mandados por Soni</p></div>
+<div class="tile"><p class="num">6</p><p class="lbl">gatos fijos en el patio</p></div>
+<div class="tile wide"><p class="num" style="color:var(--pink); font-size:72px;">1 carnet · 1 lavarropas · 1 peregrinación</p><p class="lbl">los logros del año: el registro de Juli, su lavarropas nuevo y la peregrinación de Juan a Luján</p></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker mintbg pop" style="align-self:flex-end; transform:rotate(-4deg);">📈 récord histórico</div>
+</section>
+
+<section id="ranking" class="dark">
+<p class="eyebrow r1">El ranking</p>
+<h2 class="r2">¿Quién habló más?</h2>
+<p class="lead r2" style="margin-top:24px;">Mensajes enviados por cada uno en 2026.</p>
+<div class="rank" style="margin-top:80px;">
+<div class="row r3"><div class="av juli"><p>🐀</p></div><div class="info"><div class="top"><h3>🥇 Juli</h3><p class="count" style="color:var(--mint);">1.036</p></div><div class="bar" style="width:100%; background:var(--mint);"></div><p class="note">La que más habló: 45 de cada 100 mensajes, y desde lejos</p></div></div>
+<div class="row r4"><div class="av juan"><p>🙏</p></div><div class="info"><div class="top"><h3>🥈 Juan</h3><p class="count" style="color:var(--yellow);">679</p></div><div class="bar" style="width:65.5%; background:var(--yellow);"></div><p class="note">Pocas palabras, muchas fotos: el corresponsal del patio</p></div></div>
+<div class="row r5"><div class="av soni"><p>🤣</p></div><div class="info"><div class="top"><h3>🥉 Soni</h3><p class="count" style="color:var(--pink);">577</p></div><div class="bar" style="width:55.7%; background:var(--pink);"></div><p class="note">La que menos escribió… pero mandó 398 emojis, más que los otros dos juntos</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker yellowbg pop" style="align-self:flex-end; transform:rotate(-4deg);">👑 Reina del chat: Juli</div>
+</section>
+
+<section id="premios" class="yellow">
+<p class="eyebrow r1">Los premios 2026</p>
+<h2 class="r2">Y el premio es para…</h2>
+<div class="awards" style="margin-top:56px;">
+<div class="award r3"><p class="emo">⏰</p><div class="txt"><h3>Despertador oficial</h3><p>Juan arrancó la charla del día 71 veces. Juli, 69: foto finish</p></div><div class="av juan sm"><p>🙏</p></div></div>
+<div class="award r3"><p class="emo">🌙</p><div class="txt"><h3>Última palabra</h3><p>Soni cerró el día en 88 noches</p></div><div class="av soni sm"><p>🤣</p></div></div>
+<div class="award r3"><p class="emo">📸</p><div class="txt"><h3>Corresponsal del patio</h3><p>Juan: 324 fotos y videos, gatos en su mayoría</p></div><div class="av juan sm"><p>🙏</p></div></div>
+<div class="award r4"><p class="emo">🤣</p><div class="txt"><h3>Reina del 🤣</h3><p>Soni lo usó 175 veces</p></div><div class="av soni sm"><p>🤣</p></div></div>
+<div class="award r4"><p class="emo">❓</p><div class="txt"><h3>La preguntona</h3><p>Juli: 120 mensajes con signo de pregunta. El pedido más repetido: foto de Escombro</p></div><div class="av juli sm"><p>🐀</p></div></div>
+<div class="award r4"><p class="emo">🔗</p><div class="txt"><h3>Repartidora de videos</h3><p>Juli: 26 links, varios de “Soni cuando…”</p></div><div class="av juli sm"><p>🐀</p></div></div>
+<div class="award r5"><p class="emo">✏️</p><div class="txt"><h3>Editora en jefe</h3><p>Soni, la única que editó mensajes: 6</p></div><div class="av soni sm"><p>🤣</p></div></div>
+<div class="award r5"><p class="emo">🐈</p><div class="txt"><h3>Fan número 1 de Escombro</h3><p>Juli: 19 de las 23 veces que se lo nombra</p></div><div class="av juli sm"><p>🐀</p></div></div>
+</div>
+</section>
+
+<section id="firmas" class="dark">
+<p class="eyebrow r1">Palabras y emojis</p>
+<h2 class="r2">Cada uno tiene su firma</h2>
+<p class="lead r2" style="margin-top:24px;">La palabra que más los delata y sus emojis favoritos.</p>
+<div class="sig" style="margin-top:64px;">
+<div class="sigcard r3"><div class="av soni"><p>🤣</p></div><div class="body"><h3>Soni</h3><p>“Quiero” 20 veces: asadito, sushi, fotos, todo. Le dice “Porota” a Juli 11 veces. Emojis: 🤣 ♥️ 👏 💪</p></div><p class="word">Quiero</p></div>
+<div class="sigcard r4"><div class="av juli"><p>🐀</p></div><div class="body"><h3>Juli</h3><p>“Xd” 21 veces y “Escombro” 19. Emojis: 🩷 ❤️ 🥰 🤭</p></div><p class="word">Escombro</p></div>
+<div class="sigcard r5"><div class="av juan"><p>🙏</p></div><div class="body"><h3>Juan</h3><p>“Xd” 18 veces, el parte de viaje (“Ya en el colectivo”, “Se llegó”) y apenas 35 emojis</p></div><p class="word">Xd</p></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker pinkbg pop" style="align-self:center; transform:rotate(-3deg);">💬 Julitonaaaaa · Julitonaaaaa · Julitonaaaaa</div>
+</section>
+
+<section id="ritmo">
+<p class="eyebrow r1">El ritmo del año</p>
+<h2 class="r2">Octubre fue el mes del grupo</h2>
+<p class="lead r2" style="margin-top:24px;">Mensajes por mes.</p>
+<div class="months r3" style="margin-top:48px; height:700px;">
+<div class="m"><p class="v">96</p><div class="b" style="height:115px;"></div><p>E</p></div>
+<div class="m"><p class="v">69</p><div class="b" style="height:82px;"></div><p>F</p></div>
+<div class="m"><p class="v">209</p><div class="b" style="height:250px;"></div><p>M</p></div>
+<div class="m"><p class="v">28</p><div class="b" style="height:33px;"></div><p>A</p></div>
+<div class="m"><p class="v">109</p><div class="b" style="height:130px;"></div><p>M</p></div>
+<div class="m"><p class="v">91</p><div class="b" style="height:109px;"></div><p>J</p></div>
+<div class="m"><p class="v">210</p><div class="b" style="height:251px;"></div><p>J</p></div>
+<div class="m"><p class="v">355</p><div class="b" style="height:424px;"></div><p>A</p></div>
+<div class="m"><p class="v">212</p><div class="b" style="height:254px;"></div><p>S</p></div>
+<div class="m"><p class="v" style="color:#C2185B;">502</p><div class="b hot" style="height:600px;"></div><p>O</p></div>
+<div class="m"><p class="v">276</p><div class="b" style="height:330px;"></div><p>N</p></div>
+<div class="m"><p class="v">135</p><div class="b" style="height:161px;"></div><p>D</p></div>
+</div>
+<div class="awards" style="margin-top:64px;">
+<div class="award r4"><p class="emo">🔥</p><div class="txt"><h3>El día récord: 3 de octubre</h3><p>66 mensajes siguiendo a Juan en la peregrinación a Luján</p></div></div>
+<div class="award r4"><p class="emo">🌙</p><div class="txt"><h3>La hora pico: 22 h</h3><p>221 mensajes, la charla de después de cenar</p></div></div>
+<div class="award r5"><p class="emo">📅</p><div class="txt"><h3>Domingo, el día más charlado</h3><p>384 mensajes. El miércoles, el más tranquilo: 274</p></div></div>
+</div>
+</section>
+
+<section id="momentos" class="pink" style="justify-content:center;">
+<p class="eyebrow r1">Parte 2</p>
+<h1 class="r2" style="font-size:170px;">Los momentos del año</h1>
+<p class="lead r3" style="margin-top:40px; width:820px;">Un carnet, un vestido quemado, una pariente famosa, una peregrinación y muchos, muchos gatos. Mes a mes.</p>
+<div class="sticker yellowbg pop" style="position:absolute; left:560px; top:1420px; width:380px; text-align:center; transform:rotate(6deg);">📆 enero → diciembre</div>
+<div class="sticker mintbg pop2" style="position:absolute; left:120px; top:1560px; width:300px; text-align:center; transform:rotate(-5deg);">🐾 miau</div>
+</section>
+
+<section id="primer-semestre">
+<p class="eyebrow r1">Enero a junio</p>
+<h2 class="r2">Primer semestre</h2>
+<div class="tl" style="margin-top:56px;">
+<div class="ev r3"><p class="mo" style="background:var(--pink);">ENE</p><div class="d"><h3>Juli aprueba el carnet</h3><p>Respuesta de Juan: “Cuidado la moto”. Y el 31, Soni avisa: “Juli hay 6 gatitos”. Empezaba todo.</p></div></div>
+<div class="ev r3"><p class="mo" style="background:var(--yellow);">MAR</p><div class="d"><h3>Soni, pariente de Evita</h3><p>Por parte de su abuela Ana. ¿La fuente? “Me lo pasó una mormona que tiene todos los árboles genealógicos.”</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--mint);">MAR</p><div class="d"><h3>El vestido quemado</h3><p>Juli lo quemó con la plancha y compró otro a la vuelta del hotel. Juan: “Soni me dijo, planchalo con algo”.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--blue);">ABR</p><div class="d"><h3>Soni tira las cartas</h3><p>Tarot en una feria hasta que se largó la lluvia: “Tenía tres en espera!!”</p></div></div>
+<div class="ev r5"><p class="mo" style="background:var(--lilac);">MAY</p><div class="d"><h3>El cumple de Juan</h3><p>Logros de Soni según Juan: seis sánguches de miga. Ella: “No hay nada más lindo que seguir festejando”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:#FFB4C8;">JUN</p><div class="d"><h3>El cumple de Juli</h3><p>El 9, con la torta de Soni. A fin de mes, un plan a su medida: “TAROT, PIZZA, COCACOLA Y FIAMBRE”.</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker lilacbg pop" style="align-self:flex-end; transform:rotate(-4deg);">⏸️ fin del primer tiempo</div>
+</section>
+
+<section id="gatos" class="yellow">
+<p class="eyebrow r1">La saga del año</p>
+<h2 class="r2">El año de los gatos</h2>
+<p class="lead r3" style="margin-top:24px;">Llegaron en enero, se los llevaron a castrar en agosto y volvieron. Ya son de la familia.</p>
+<div class="sagas" style="margin-top:56px;">
+<div class="saga r3"><p class="emo">🐈‍⬛</p><h3>Escombro</h3><p>Quiere entrar a la casa sí o sí. Recepcionista de “la consultora”. Para Juli, es Alf: “llegó y se quedó”</p></div>
+<div class="saga r3"><p class="emo">👑</p><h3>María Antonieta</h3><p>La reina de pelo brillante. La favorita de Soni</p></div>
+<div class="saga r4"><p class="emo">🐅</p><h3>Felipe</h3><p>El atigrado de Soni. Según Juan, “aparece tarde, amanecido, come y se va”</p></div>
+<div class="saga r4"><p class="emo">🐄</p><h3>La Vaca</h3><p>Doble vida: aparece cuando le dan ganas “de la doble cena”</p></div>
+<div class="saga r5"><p class="emo">😾</p><h3>Silvestre</h3><p>Se enojó con María Antonieta. Soni: “Nunca la corre, hay que ver qué hizo ella”</p></div>
+<div class="saga r5"><p class="emo">🏙️</p><h3>Crema y Marcelito</h3><p>Los gatos de Juli. Crema es celoso: no deja que Marcelito se le acerque a Juli</p></div>
+</div>
+<div class="quote c3 r5" style="margin-top:44px;"><p class="q">“Lo que me molesta es que ninguno ponga banca y los saque. Son gatos comunistas”</p><p class="by">Juan, agosto</p></div>
+</section>
+
+<section id="segundo-semestre">
+<p class="eyebrow r1">Julio a diciembre</p>
+<h2 class="r2">Segundo semestre</h2>
+<div class="tl" style="margin-top:56px;">
+<div class="ev r3"><p class="mo" style="background:var(--pink);">JUL</p><div class="d"><h3>Juli cae de sorpresa</h3><p>Le dieron días en el ministerio: “listo, ya saqué los pasajes”. Y el cumple de Julio, con karaoke y pollo al disco.</p></div></div>
+<div class="ev r3"><p class="mo" style="background:var(--yellow);">AGO</p><div class="d"><h3>El operativo castración</h3><p>4 jaulas, 4 gatos. Juan: “Fue triste porque fueron engañados”. Volvieron todos, y con nombre.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--mint);">SEP</p><div class="d"><h3>El lavarropas de Juli</h3><p>“Te felicito amor”, Soni. Juli a Juan: “Ahora comprame jabón líquido”. Y en casa nacen 6 plantitas.</p></div></div>
+<div class="ev r4"><p class="mo" style="background:var(--blue);">OCT</p><div class="d"><h3>Juan peregrina a Luján</h3><p>El grupo lo siguió paso a paso. Después, Día de la Madre con parrillada de corderito y dos patos en la pileta: “Oficialmente zoo”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:var(--lilac);">NOV</p><div class="d"><h3>Soni, a full</h3><p>Meditación, constelaciones familiares y un recital de Virus. Y se llevó la picada de Juan: “Matanga dijo”.</p></div></div>
+<div class="ev r5"><p class="mo" style="background:#FFB4C8;">DIC</p><div class="d"><h3>Navidad en casa</h3><p>Soni quiere hacer sushi. Juli quiere pasarla con los gatos. Escombro va a tener regalo.</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker lilacbg pop" style="align-self:flex-start; transform:rotate(-4deg);">🎄 y se viene Navidad</div>
+</section>
+
+<section id="zoo" class="dark">
+<p class="eyebrow r1">Momento del año · 13 de julio</p>
+<h2 class="r2">Nace el Parque Ñorquinco</h2>
+<p class="lead r2" style="margin-top:24px;">El día que la casa se convirtió en zoológico, al menos en los planes.</p>
+<div class="chat" style="margin-top:56px;">
+<div class="msg r3"><div class="av juli sm"><p>🐀</p></div><div class="bubble"><p class="who">Juli</p><p class="t">Che ponete un zoo, negrito, ya que estamos</p></div></div>
+<div class="msg r3"><div class="av soni sm"><p>🤣</p></div><div class="bubble"><p class="who">Soni</p><p class="t">¿Querés ser la coordinadora del Parque Ñorquinco?</p></div></div>
+<div class="msg r4"><div class="av juli sm"><p>🐀</p></div><div class="bubble"><p class="who">Juli</p><p class="t">SIIII. PRIMERO: ELIMINACIÓN DE PLAGAS: SONI Y JUAN</p></div></div>
+<div class="msg r5"><div class="av juli sm"><p>🐀</p></div><div class="bubble"><p class="who">Juli</p><p class="t">Juan lleva los números y nos mantiene, y vos atendés la cantina</p></div></div>
+</div>
+<div class="spacer"></div>
+<div class="sticker yellowbg pop" style="align-self:flex-end; transform:rotate(-5deg);">🦆 12/10, Juan: “Oficialmente zoo”</div>
+</section>
+
+<section id="frases" class="dark">
+<p class="eyebrow r1">Las frases del año</p>
+<h2 class="r2">Lo dijeron, quedó escrito</h2>
+<div class="quotes" style="margin-top:56px;">
+<div class="quote c1 r3"><p class="q">“La vida es una y yo besaré a todos los animalitos que pueda”</p><p class="by">Juli, octubre</p></div>
+<div class="quote c2 r3"><p class="q">“Si llegó Nelson Castro, tenés que llegar”</p><p class="by">Soni, durante la peregrinación de Juan</p></div>
+<div class="quote c3 r4"><p class="q">“Ni un recibimiento. Duele”</p><p class="by">Juan, al volver de Luján, porque Escombro no lo fue a buscar</p></div>
+<div class="quote c4 r4"><p class="q">“Yo inspiro a las personas, pero este me parece que no va 🤣”</p><p class="by">Soni, septiembre</p></div>
+<div class="quote c5 r5"><p class="q">“Llegás y te vas”</p><p class="by">Soni, cuando Juli contó cuántos días se quedaba</p></div>
+</div>
+</section>
+
+<section id="cierre" class="dark" style="justify-content:center;">
+<p class="eyebrow r1">Fin del Wrapped · 19 de diciembre</p>
+<div class="msg me r2"><div class="av juan sm"><p>🙏</p></div><div class="bubble" style="max-width:none;"><p class="who">Juan</p><p class="t" style="font-size:60px;">¿Armo el wrapped del grupo?</p></div></div>
+<h2 class="r3" style="margin-top:80px;">Armado ✔️</h2>
+<p class="lead r3" style="margin-top:24px; width:840px;">2.292 mensajes, 6 gatos, una peregrinación y todo el amor de esta familia. Feliz Navidad.</p>
+<h2 class="r4" style="margin-top:72px; color:var(--yellow);">Los Amoooooo ♥️</h2>
+<div class="crew r5" style="margin-top:88px; justify-content:space-around;">
+<div class="who"><div class="av soni"><p>🤣</p></div><p class="name">Soni</p></div>
+<div class="who"><div class="av juli"><p>🐀</p></div><p class="name">Juli</p></div>
+<div class="who"><div class="av juan"><p>🙏</p></div><p class="name">Juan</p></div>
+<div class="who"><div class="av cat"><p>🐈‍⬛</p></div><p class="name">Escombro</p></div>
+</div>
+</section>
+
+</div>
+</main>
+<nav class="controles" aria-label="Navegación">
+  <span class="contador" id="contador">01 / 13</span>
+  <button type="button" id="anterior" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" id="siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</nav>
+<script>
+(function () {
+  var escenario = document.getElementById("escenario");
+  var laminas = Array.prototype.slice.call(escenario.children);
+  var contador = document.getElementById("contador");
+  var progreso = document.getElementById("progreso");
+  var anterior = document.getElementById("anterior");
+  var siguiente = document.getElementById("siguiente");
+  var actual = -1;
+  var dos = function (n) { return (n < 10 ? "0" : "") + n; };
+
+  function ajustar() {
+    var escala = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+    escenario.style.transform = "translate(-50%, -50%) scale(" + escala + ")";
+  }
+
+  function ir(i, conHistorial) {
+    i = Math.max(0, Math.min(laminas.length - 1, i));
+    if (i === actual) return;
+    if (actual >= 0) laminas[actual].classList.remove("activa");
+    actual = i;
+    laminas[i].classList.add("activa");
+    contador.textContent = dos(i + 1) + " / " + dos(laminas.length);
+    progreso.style.width = ((i + 1) / laminas.length) * 100 + "%";
+    anterior.disabled = i === 0;
+    siguiente.disabled = i === laminas.length - 1;
+    if (conHistorial && history.replaceState) history.replaceState(null, "", "#" + laminas[i].id);
+  }
+
+  function desdeHash() {
+    var id = location.hash.slice(1);
+    var i = laminas.findIndex(function (l) { return l.id === id; });
+    ir(i >= 0 ? i : 0, false);
+  }
+
+  anterior.addEventListener("click", function () { ir(actual - 1, true); });
+  siguiente.addEventListener("click", function () { ir(actual + 1, true); });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(e.key) >= 0) { e.preventDefault(); ir(actual + 1, true); }
+    else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(e.key) >= 0) { e.preventDefault(); ir(actual - 1, true); }
+    else if (e.key === "Home") ir(0, true);
+    else if (e.key === "End") ir(laminas.length - 1, true);
+  });
+
+  var x0 = null, y0 = null;
+  document.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) ir(actual + (dx < 0 ? 1 : -1), true);
+    x0 = null;
+  }, { passive: true });
+  document.querySelector(".marco").addEventListener("click", function (e) {
+    if (e.target.closest("a, button")) return;
+    ir(actual + (e.clientX > window.innerWidth / 3 ? 1 : -1), true);
+  });
+
+  window.addEventListener("resize", ajustar);
+  window.addEventListener("hashchange", desdeHash);
+  ajustar();
+  desdeHash();
+})();
+</script>
+</body>
+</html>
